@@ -1,10 +1,8 @@
 <?php
 // views/home.php — Page d'Accueil & de Bienvenue MBOOLO
 require_once __DIR__ . '/../config/app.php';
-require_once __DIR__ . '/../src/SchoolService.php';
 require_once __DIR__ . '/../src/Auth.php';
 
-$schools = SchoolService::getAllSchools();
 $isLoggedIn = Auth::check();
 $currentUser = Auth::user();
 $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
@@ -607,26 +605,6 @@ $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
                     <li>Registre de discipline et sanctions</li>
                     <li>Suivi des effectifs par classe</li>
                 </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Établissements Partenaires Multi-Tenant -->
-    <section style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 50px 24px; transition: background 0.25s;">
-        <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
-            <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--primary-light); letter-spacing: 1px;">Architecture Multi-Établissements</span>
-            <h4 style="font-size: 24px; font-weight: 800; color: var(--text-main); margin-top: 6px; margin-bottom: 24px;">Établissements Scolaires Affiliés</h4>
-            
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px;">
-                <?php foreach ($schools as $s): ?>
-                    <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 24px; display: flex; align-items: center; gap: 14px; min-width: 260px; text-align: left;">
-                        <img src="<?= baseUrl($s['logo_path']) ?>" alt="Logo <?= e($s['name']) ?>" style="width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 8px; padding: 2px;">
-                        <div>
-                            <div style="font-weight: 700; font-size: 14px; color: var(--text-main);"><?= e($s['name']) ?></div>
-                            <div style="font-size: 12px; color: var(--text-muted);"><?= e($s['city'] ?? 'Dakar') ?> &bullet; 📞 <?= e($s['phone']) ?></div>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
             </div>
         </div>
     </section>
