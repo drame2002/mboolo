@@ -312,6 +312,12 @@ $pageTitle = "Inscrire un Nouvel Établissement (Directeur)";
                         </div>
                     </div>
 
+                    <div class="form-group">
+                        <label class="form-label" for="admin_access_code">Code d'Habilitation Directeur *</label>
+                        <input type="password" name="admin_access_code" id="admin_access_code" class="form-control" required placeholder="Code officiel délivré au Directeur">
+                        <div class="field-error" id="err-admin_access_code"></div>
+                    </div>
+
                     <div class="form-group" style="margin-bottom: 0;">
                         <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 600;">
                             <input type="checkbox" name="is_director_confirmed" id="is_director_confirmed" value="1" style="margin-top: 3px;" required>
@@ -367,7 +373,7 @@ function isValidPhone(val) {
 
 document.getElementById('registerSchoolForm').addEventListener('submit', function(e) {
     let errors = [];
-    const fields = ['school_name', 'school_code', 'school_phone', 'school_email', 'school_address', 'logo', 'cycles', 'tracks', 'first_name', 'last_name', 'username', 'email', 'phone', 'password', 'confirm_password', 'is_director_confirmed'];
+    const fields = ['school_name', 'school_code', 'school_phone', 'school_email', 'school_address', 'logo', 'cycles', 'tracks', 'first_name', 'last_name', 'username', 'email', 'phone', 'password', 'confirm_password', 'admin_access_code', 'is_director_confirmed'];
     fields.forEach(f => setFieldError(f, ''));
 
     const schoolName = document.getElementById('school_name').value.trim();
@@ -454,6 +460,12 @@ document.getElementById('registerSchoolForm').addEventListener('submit', functio
     if (password !== confirmPassword) {
         setFieldError('confirm_password', "Les deux mots de passe ne correspondent pas.");
         errors.push("Confirmation du mot de passe différente");
+    }
+
+    const adminAccessCode = document.getElementById('admin_access_code').value.trim();
+    if (adminAccessCode.length < 4) {
+        setFieldError('admin_access_code', "Le code d'habilitation Directeur est obligatoire.");
+        errors.push("Code d'habilitation Directeur manquant");
     }
 
     if (!document.getElementById('is_director_confirmed').checked) {

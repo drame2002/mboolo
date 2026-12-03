@@ -101,10 +101,6 @@ $pageTitle = "Création de Compte";
                                 </option>
                             <?php endforeach; ?>
                         </select>
-                        <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px;">
-                            Votre école n'est pas dans la liste ?
-                            <a href="<?= baseUrl('index.php?page=register_school') ?>" style="font-weight: 700; color: var(--primary-light);">Inscrire un nouvel établissement &rarr;</a>
-                        </div>
                     </div>
 
                     <div class="form-group">
@@ -221,7 +217,11 @@ $pageTitle = "Création de Compte";
                     </p>
                     <div class="form-group">
                         <label class="form-label" for="admin_access_code">Code d'Habilitation Administrative *</label>
-                        <input type="password" name="admin_access_code" id="admin_access_code" class="form-control" placeholder="Entrez le code officiel (ex: MBOOLO-ADMIN-SECURE)">
+                        <input type="password" name="admin_access_code" id="admin_access_code" class="form-control" placeholder="Entrez le code officiel">
+                    </div>
+                    <div id="director-only-school-cta" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fcd34d; font-size: 12px; color: #92400e;">
+                        👔 Vous êtes Directeur et votre établissement n'est pas encore enregistré ?
+                        <a href="<?= baseUrl('index.php?page=register_school') ?>" style="font-weight: 800; color: #b45309; text-decoration: underline;">Inscrire mon établissement (Directeur uniquement) &rarr;</a>
                     </div>
                 </div>
 
@@ -323,6 +323,10 @@ function handleRoleChange() {
     studentSec.style.display = (role === 'eleve') ? 'block' : 'none';
     parentSec.style.display = (role === 'parent') ? 'block' : 'none';
     adminSec.style.display = (role === 'directeur' || role === 'secretaire' || role === 'surveillant') ? 'block' : 'none';
+    const dirSchoolCta = document.getElementById('director-only-school-cta');
+    if (dirSchoolCta) {
+        dirSchoolCta.style.display = (role === 'directeur') ? 'block' : 'none';
+    }
 }
 
 function handleCycleChange() {

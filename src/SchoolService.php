@@ -95,9 +95,13 @@ class SchoolService {
     public static function registerSchoolWithDirector(array $data, ?array $logoFile = null): array {
         $pdo = getDbConnection();
 
-        // 0. Contrôle strict du rôle : l'inscription d'une école est réservée au Directeur
+        // 0. Contrôle strict du rôle : l'inscription d'une école est réservée au Directeur habilité
         if (isset($data['role']) && $data['role'] !== 'directeur') {
             return ['success' => false, 'message' => "L'inscription d'un nouvel établissement est strictement réservée au Directeur."];
+        }
+        $adminCode = trim($data['admin_access_code'] ?? '');
+        if ($adminCode !== 'MBOOLO-ADMIN-SECURE' && $adminCode !== 'ECOLE-2026') {
+            return ['success' => false, 'message' => "Code d'habilitation Directeur incorrect. Seul un Directeur habilité peut créer un établissement."];
         }
         if (empty($data['is_director_confirmed'])) {
             return ['success' => false, 'message' => "Vous devez certifier être le Directeur habilité de cet établissement."];

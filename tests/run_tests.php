@@ -522,7 +522,7 @@ assertTest($markRes === true, "La notification peut être marquée comme consult
 echo "\n14. CRÉATION D'UN NOUVEL ÉTABLISSEMENT (DIRECTEUR UNIQUEMENT, FILIÈRES & CONTRÔLES DE SAISIE) :\n";
 $uniqSuffix = time() . rand(10, 99);
 
-// 14.1 Rejet si rôle non directeur
+// 14.1 Rejet si rôle non directeur ou sans code d'habilitation Directeur
 $nonDirectorAttempt = SchoolService::registerSchoolWithDirector([
     'role' => 'professeur',
     'is_director_confirmed' => 1,
@@ -530,10 +530,19 @@ $nonDirectorAttempt = SchoolService::registerSchoolWithDirector([
 ]);
 assertTest($nonDirectorAttempt['success'] === false, "Blocage de l'inscription d'une école si le demandeur n'est pas Directeur");
 
+$noCodeAttempt = SchoolService::registerSchoolWithDirector([
+    'role'                  => 'directeur',
+    'is_director_confirmed' => 1,
+    'admin_access_code'     => 'CODE-FAUX',
+    'school_name'           => "Lycée Test {$uniqSuffix}",
+]);
+assertTest($noCodeAttempt['success'] === false, "Blocage de la création d'école sans code d'habilitation Directeur valide");
+
 // 14.2 Rejet si Lycée coché sans aucune filière choisie
 $noTrackAttempt = SchoolService::registerSchoolWithDirector([
     'role'                  => 'directeur',
     'is_director_confirmed' => 1,
+    'admin_access_code'     => 'MBOOLO-ADMIN-SECURE',
     'school_name'           => "Lycée Test {$uniqSuffix}",
     'school_address'        => 'Quartier Escale, Thiès',
     'school_phone'          => '+221 33 951 00 00',
@@ -553,6 +562,7 @@ assertTest($noTrackAttempt['success'] === false, "Contrôle de saisie : blocage 
 $badEmailAttempt = SchoolService::registerSchoolWithDirector([
     'role'                  => 'directeur',
     'is_director_confirmed' => 1,
+    'admin_access_code'     => 'MBOOLO-ADMIN-SECURE',
     'school_name'           => "Lycée Test {$uniqSuffix}",
     'school_address'        => 'Quartier Escale, Thiès',
     'school_phone'          => '+221 33 951 00 00',
@@ -571,6 +581,7 @@ assertTest($badEmailAttempt['success'] === false, "Contrôle de saisie : rejet d
 $newSchoolRes = SchoolService::registerSchoolWithDirector([
     'role'                  => 'directeur',
     'is_director_confirmed' => 1,
+    'admin_access_code'     => 'MBOOLO-ADMIN-SECURE',
     'school_name'           => "Institut Test {$uniqSuffix}",
     'school_code'           => "TST-{$uniqSuffix}",
     'school_address'        => 'Quartier Escale, Thiès',
