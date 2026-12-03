@@ -369,6 +369,35 @@ function updateClassesList() {
             classSelect.appendChild(opt);
         });
     }
+
+    // Filtrer les séries/filières disponibles selon l'école sélectionnée
+    const trackSelect = document.getElementById('track');
+    if (trackSelect && cycle === 'Lycee') {
+        const schoolTracks = new Set(
+            allClasses
+                .filter(c => parseInt(c.school_id, 10) === schoolId && c.cycle === 'Lycee' && c.track)
+                .map(c => c.track)
+        );
+        if (schoolTracks.size > 0) {
+            let firstVisible = null;
+            Array.from(trackSelect.options).forEach(opt => {
+                const match = schoolTracks.has(opt.value);
+                opt.hidden = !match;
+                opt.disabled = !match;
+                if (match && !firstVisible) firstVisible = opt;
+            });
+            Array.from(trackSelect.querySelectorAll('optgroup')).forEach(grp => {
+                const hasVisible = Array.from(grp.querySelectorAll('option')).some(o => !o.hidden);
+                grp.hidden = !hasVisible;
+            });
+            if (firstVisible && trackSelect.selectedOptions[0]?.hidden) {
+                trackSelect.value = firstVisible.value;
+            }
+        } else {
+            Array.from(trackSelect.options).forEach(opt => { opt.hidden = false; opt.disabled = false; });
+            Array.from(trackSelect.querySelectorAll('optgroup')).forEach(grp => { grp.hidden = false; });
+        }
+    }
 }
 
 // Initialisation au chargement

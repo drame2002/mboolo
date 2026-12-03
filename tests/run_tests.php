@@ -517,32 +517,85 @@ $markRes = NotificationService::markAsRead(1, $testParentId, $firstNotifId);
 assertTest($markRes === true, "La notification peut être marquée comme consultée/lue par le parent");
 
 // -----------------------------------------------------------------------------
-// 14. INSCRIPTION D'UN NOUVEL ÉTABLISSEMENT + DIRECTEUR INDÉPENDANT
+// 14. INSCRIPTION D'UN NOUVEL ÉTABLISSEMENT + DIRECTEUR INDÉPENDANT + FILIÈRES
 // -----------------------------------------------------------------------------
-echo "\n14. CRÉATION D'UN NOUVEL ÉTABLISSEMENT ET DE SON DIRECTEUR INDÉPENDANT :\n";
+echo "\n14. CRÉATION D'UN NOUVEL ÉTABLISSEMENT (DIRECTEUR UNIQUEMENT, FILIÈRES & CONTRÔLES DE SAISIE) :\n";
 $uniqSuffix = time() . rand(10, 99);
+
+// 14.1 Rejet si rôle non directeur
+$nonDirectorAttempt = SchoolService::registerSchoolWithDirector([
+    'role' => 'professeur',
+    'is_director_confirmed' => 1,
+    'school_name' => 'Ecole Test',
+]);
+assertTest($nonDirectorAttempt['success'] === false, "Blocage de l'inscription d'une école si le demandeur n'est pas Directeur");
+
+// 14.2 Rejet si Lycée coché sans aucune filière choisie
+$noTrackAttempt = SchoolService::registerSchoolWithDirector([
+    'role'                  => 'directeur',
+    'is_director_confirmed' => 1,
+    'school_name'           => "Lycée Test {$uniqSuffix}",
+    'school_address'        => 'Quartier Escale, Thiès',
+    'school_phone'          => '+221 33 951 00 00',
+    'school_email'          => "contact{$uniqSuffix}@test-school.sn",
+    'cycles'                => ['Lycee'],
+    'tracks'                => [],
+    'first_name'            => 'Moussa',
+    'last_name'             => 'DIALLO',
+    'username'              => "dir_test_{$uniqSuffix}",
+    'email'                 => "dir{$uniqSuffix}@test-school.sn",
+    'password'              => 'secret123',
+    'confirm_password'      => 'secret123'
+]);
+assertTest($noTrackAttempt['success'] === false, "Contrôle de saisie : blocage si Lycée est sélectionné sans aucune filière");
+
+// 14.3 Rejet sur contrôle de saisie (e-mail invalide)
+$badEmailAttempt = SchoolService::registerSchoolWithDirector([
+    'role'                  => 'directeur',
+    'is_director_confirmed' => 1,
+    'school_name'           => "Lycée Test {$uniqSuffix}",
+    'school_address'        => 'Quartier Escale, Thiès',
+    'school_phone'          => '+221 33 951 00 00',
+    'school_email'          => 'email-invalide',
+    'cycles'                => ['College'],
+    'first_name'            => 'Moussa',
+    'last_name'             => 'DIALLO',
+    'username'              => "dir_test_{$uniqSuffix}",
+    'email'                 => "dir{$uniqSuffix}@test-school.sn",
+    'password'              => 'secret123',
+    'confirm_password'      => 'secret123'
+]);
+assertTest($badEmailAttempt['success'] === false, "Contrôle de saisie : rejet d'une adresse e-mail invalide");
+
+// 14.4 Création réussie avec filières spécifiques choisies par le Directeur (S2 et L2 uniquement)
 $newSchoolRes = SchoolService::registerSchoolWithDirector([
-    'school_name'      => "Institut Test {$uniqSuffix}",
-    'school_code'      => "TST-{$uniqSuffix}",
-    'school_address'   => 'Quartier Escale, Thiès',
-    'school_phone'     => '+221 33 951 00 00',
-    'school_email'     => "contact{$uniqSuffix}@test-school.sn",
-    'slogan'           => 'Savoir et Rigueur',
-    'cycles'           => ['Elementaire', 'College'],
-    'first_name'       => 'Moussa',
-    'last_name'        => 'DIALLO',
-    'username'         => "dir_test_{$uniqSuffix}",
-    'email'            => "dir{$uniqSuffix}@test-school.sn",
-    'phone'            => '+221 77 111 22 33',
-    'gender'           => 'M',
-    'password'         => 'secret123',
-    'confirm_password' => 'secret123'
+    'role'                  => 'directeur',
+    'is_director_confirmed' => 1,
+    'school_name'           => "Institut Test {$uniqSuffix}",
+    'school_code'           => "TST-{$uniqSuffix}",
+    'school_address'        => 'Quartier Escale, Thiès',
+    'school_phone'          => '+221 33 951 00 00',
+    'school_email'          => "contact{$uniqSuffix}@test-school.sn",
+    'slogan'                => 'Savoir et Rigueur',
+    'cycles'                => ['Elementaire', 'Lycee'],
+    'tracks'                => ['S2', 'L2'],
+    'first_name'            => 'Moussa',
+    'last_name'             => 'DIALLO',
+    'username'              => "dir_test_{$uniqSuffix}",
+    'email'                 => "dir{$uniqSuffix}@test-school.sn",
+    'phone'                 => '+221 77 111 22 33',
+    'gender'                => 'M',
+    'password'              => 'secret123',
+    'confirm_password'      => 'secret123'
 ]);
 assertTest($newSchoolRes['success'] === true && !empty($newSchoolRes['school_id']), "Création réussie d'un nouvel établissement avec son Directeur indépendant");
 
 $newSchoolId = (int)$newSchoolRes['school_id'];
 $newClassesCount = (int)$pdo->query("SELECT COUNT(*) FROM classes WHERE school_id = {$newSchoolId}")->fetchColumn();
-assertTest($newClassesCount === 10, "Initialisation automatique des classes des cycles choisis (6 Élémentaire + 4 Collège = {$newClassesCount})");
+assertTest($newClassesCount === 12, "Initialisation stricte des classes choisies (6 Élémentaire + 6 Lycée S2/L2 = {$newClassesCount})");
+
+$hasT1 = (int)$pdo->query("SELECT COUNT(*) FROM classes WHERE school_id = {$newSchoolId} AND track LIKE '%T1%'")->fetchColumn();
+assertTest($hasT1 === 0, "Les filières non choisies par le Directeur (ex: T1) ne sont pas créées");
 
 $loginNewDir = Auth::attempt($newSchoolId, "dir{$uniqSuffix}@test-school.sn", 'secret123', 'directeur');
 assertTest($loginNewDir['success'] === true, "Le nouveau Directeur se connecte immédiatement sur son établissement");

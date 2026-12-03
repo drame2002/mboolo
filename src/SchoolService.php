@@ -89,14 +89,24 @@ class SchoolService {
     }
 
     /**
-     * Inscription complète d'un nouvel établissement et de son Directeur indépendant
+     * Inscription complète d'un nouvel établissement (réservée exclusivement au Directeur)
+     * avec sélection granulaire des cycles et des filières/séries utilisées par l'école.
      */
     public static function registerSchoolWithDirector(array $data, ?array $logoFile = null): array {
         $pdo = getDbConnection();
 
+        // 0. Contrôle strict du rôle : l'inscription d'une école est réservée au Directeur
+        if (isset($data['role']) && $data['role'] !== 'directeur') {
+            return ['success' => false, 'message' => "L'inscription d'un nouvel établissement est strictement réservée au Directeur."];
+        }
+        if (empty($data['is_director_confirmed'])) {
+            return ['success' => false, 'message' => "Vous devez certifier être le Directeur habilité de cet établissement."];
+        }
+
         // Informations de l'établissement
         $schoolName = trim($data['school_name'] ?? '');
-        $schoolCode = strtoupper(preg_replace('/[^A-Za-z0-9\-_]/', '', trim($data['school_code'] ?? '')));
+        $rawCode = trim($data['school_code'] ?? '');
+        $schoolCode = strtoupper(preg_replace('/[^A-Za-z0-9\-_]/', '', $rawCode));
         $slogan = trim($data['slogan'] ?? '');
         $schoolAddress = trim($data['school_address'] ?? '');
         $schoolPhone = trim($data['school_phone'] ?? '');
@@ -113,20 +123,73 @@ class SchoolService {
         $password = $data['password'] ?? '';
         $confirmPassword = $data['confirm_password'] ?? '';
 
-        if (empty($schoolName) || empty($schoolAddress) || empty($schoolPhone) || empty($schoolEmail)) {
-            return ['success' => false, 'message' => "Veuillez renseigner le nom, l'adresse, le téléphone et l'e-mail de l'établissement."];
+        // --- CONTRÔLES DE SAISIE ÉTABLISSEMENT ---
+        if (mb_strlen($schoolName) < 3 || mb_strlen($schoolName) > 150) {
+            return ['success' => false, 'message' => "Le nom de l'établissement doit contenir entre 3 et 150 caractères."];
+        }
+        if ($rawCode !== '' && !preg_match('/^[A-Za-z0-9\-_]{2,20}$/', $rawCode)) {
+            return ['success' => false, 'message' => "Le code établissement doit contenir entre 2 et 20 caractères (lettres, chiffres, tirets uniquement)."];
+        }
+        if (!preg_match('/^\+?[0-9\s\-\(\)]{8,25}$/', $schoolPhone) || strlen(preg_replace('/\D/', '', $schoolPhone)) < 8) {
+            return ['success' => false, 'message' => "Le numéro de téléphone de l'établissement est invalide (minimum 8 chiffres)."];
+        }
+        if (!filter_var($schoolEmail, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'message' => "L'adresse e-mail de l'établissement n'est pas valide."];
+        }
+        if (mb_strlen($schoolAddress) < 5) {
+            return ['success' => false, 'message' => "Veuillez renseigner une adresse complète et valide (minimum 5 caractères)."];
+        }
+        if ($website !== '' && !filter_var($website, FILTER_VALIDATE_URL)) {
+            return ['success' => false, 'message' => "L'URL du site web de l'établissement est invalide (ex: https://monecole.sn)."];
         }
 
-        if (empty($firstName) || empty($lastName) || empty($username) || empty($directorEmail) || empty($password)) {
-            return ['success' => false, 'message' => "Veuillez renseigner toutes les informations obligatoires du Directeur."];
+        // --- CONTRÔLES DES CYCLES ET FILIÈRES ---
+        $allowedCycles = ['Elementaire', 'College', 'Lycee'];
+        $cycles = isset($data['cycles']) && is_array($data['cycles']) ? array_values(array_intersect($data['cycles'], $allowedCycles)) : [];
+        if (empty($cycles)) {
+            return ['success' => false, 'message' => "Veuillez sélectionner au moins un cycle d'enseignement (Élémentaire, Collège ou Lycée)."];
         }
 
-        if ($password !== $confirmPassword) {
-            return ['success' => false, 'message' => "Les mots de passe du Directeur ne correspondent pas."];
+        $trackCatalog = [
+            'S1' => 'Scientifique (S1)',
+            'S2' => 'Scientifique (S2)',
+            'S3' => 'Scientifique (S3)',
+            'L1' => 'Littéraire (L1)',
+            'L2' => 'Littéraire (L2)',
+            'Lp' => "Littéraire (L')",
+            'G'  => 'Économie & Gestion (G)',
+            'G1' => 'Techniques Administratives (G1)',
+            'G2' => 'Techniques Quantitatives (G2)',
+            'T1' => 'Génie Mécanique (T1)',
+            'T2' => 'Génie Électrique (T2)',
+        ];
+        $selectedTracks = isset($data['tracks']) && is_array($data['tracks']) ? array_values(array_intersect($data['tracks'], array_keys($trackCatalog))) : [];
+
+        if (in_array('Lycee', $cycles, true) && empty($selectedTracks)) {
+            return ['success' => false, 'message' => "Pour le cycle Lycée, veuillez sélectionner au moins une filière/série utilisée par votre établissement (ex: S1, S2, L2, G, T1...)."];
         }
 
+        // --- CONTRÔLES DE SAISIE DIRECTEUR ---
+        if (mb_strlen($firstName) < 2 || !preg_match('/\p{L}/u', $firstName)) {
+            return ['success' => false, 'message' => "Le prénom du Directeur est invalide (minimum 2 lettres)."];
+        }
+        if (mb_strlen($lastName) < 2 || !preg_match('/\p{L}/u', $lastName)) {
+            return ['success' => false, 'message' => "Le nom du Directeur est invalide (minimum 2 lettres)."];
+        }
+        if (!preg_match('/^[a-zA-Z0-9._-]{4,30}$/', $username)) {
+            return ['success' => false, 'message' => "L'identifiant de connexion doit contenir entre 4 et 30 caractères sans espaces (lettres, chiffres, '.', '_' ou '-')."];
+        }
+        if (!filter_var($directorEmail, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'message' => "L'adresse e-mail du Directeur n'est pas valide."];
+        }
+        if ($directorPhone !== '' && (!preg_match('/^\+?[0-9\s\-\(\)]{8,25}$/', $directorPhone) || strlen(preg_replace('/\D/', '', $directorPhone)) < 8)) {
+            return ['success' => false, 'message' => "Le numéro de téléphone personnel du Directeur est invalide (minimum 8 chiffres)."];
+        }
         if (strlen($password) < 6) {
             return ['success' => false, 'message' => "Le mot de passe doit comporter au moins 6 caractères."];
+        }
+        if ($password !== $confirmPassword) {
+            return ['success' => false, 'message' => "Les mots de passe du Directeur ne correspondent pas."];
         }
 
         // Génération automatique du code établissement si non fourni
@@ -149,11 +212,6 @@ class SchoolService {
             return $uploadRes;
         }
         $logoPath = $uploadRes['path'];
-
-        $cycles = $data['cycles'] ?? ['Elementaire', 'College', 'Lycee'];
-        if (!is_array($cycles) || empty($cycles)) {
-            $cycles = ['Elementaire', 'College', 'Lycee'];
-        }
 
         try {
             $pdo->beginTransaction();
@@ -181,37 +239,31 @@ class SchoolService {
             ]);
             $directorId = (int)$pdo->lastInsertId();
 
-            // 3. Initialiser les classes standards pour les cycles choisis
-            $classTemplates = [
-                'Elementaire' => [
-                    ['CI', 'CI', null], ['CP', 'CP', null], ['CE1', 'CE1', null],
-                    ['CE2', 'CE2', null], ['CM1', 'CM1', null], ['CM2', 'CM2', null]
-                ],
-                'College' => [
-                    ['6ème A', '6eme', null], ['5ème A', '5eme', null],
-                    ['4ème A', '4eme', null], ['3ème A', '3eme', null]
-                ],
-                'Lycee' => [
-                    ['Seconde S', 'Seconde', 'Scientifique (S)'],
-                    ['Seconde L', 'Seconde', 'Littéraire (L)'],
-                    ['Première S2', 'Premiere', 'Scientifique (S2)'],
-                    ['Première L2', 'Premiere', 'Littéraire (L2)'],
-                    ['Terminale S2', 'Terminale', 'Scientifique (S2)'],
-                    ['Terminale L2', 'Terminale', 'Littéraire (L2)'],
-                    ['Terminale G', 'Terminale', 'Économie & Gestion (G)'],
-                    ['Terminale T1', 'Terminale', 'Génie Mécanique (T1)']
-                ]
-            ];
-
+            // 3. Initialiser uniquement les classes des cycles et filières choisis par le Directeur
             $stmtClass = $pdo->prepare("
                 INSERT INTO `classes` (`school_id`, `name`, `level`, `cycle`, `track`, `academic_year`, `capacity`)
                 VALUES (?, ?, ?, ?, ?, '2025-2026', 40)
             ");
-            foreach ($cycles as $cycle) {
-                if (isset($classTemplates[$cycle])) {
-                    foreach ($classTemplates[$cycle] as $tpl) {
-                        $stmtClass->execute([$schoolId, $tpl[0], $tpl[1], $cycle, $tpl[2]]);
-                    }
+
+            if (in_array('Elementaire', $cycles, true)) {
+                foreach (['CI', 'CP', 'CE1', 'CE2', 'CM1', 'CM2'] as $lvl) {
+                    $stmtClass->execute([$schoolId, $lvl, $lvl, 'Elementaire', null]);
+                }
+            }
+
+            if (in_array('College', $cycles, true)) {
+                foreach ([['6ème A', '6eme'], ['5ème A', '5eme'], ['4ème A', '4eme'], ['3ème A', '3eme']] as $col) {
+                    $stmtClass->execute([$schoolId, $col[0], $col[1], 'College', null]);
+                }
+            }
+
+            if (in_array('Lycee', $cycles, true)) {
+                foreach ($selectedTracks as $trackKey) {
+                    $trackLabel = $trackCatalog[$trackKey];
+                    $displayKey = ($trackKey === 'Lp') ? "L'" : $trackKey;
+                    $stmtClass->execute([$schoolId, "Seconde {$displayKey}", 'Seconde', 'Lycee', $trackLabel]);
+                    $stmtClass->execute([$schoolId, "Première {$displayKey}", 'Premiere', 'Lycee', $trackLabel]);
+                    $stmtClass->execute([$schoolId, "Terminale {$displayKey}", 'Terminale', 'Lycee', $trackLabel]);
                 }
             }
 
@@ -236,7 +288,8 @@ class SchoolService {
 
             $pdo->commit();
 
-            Audit::log($schoolId, $directorId, 'REGISTER_SCHOOL', 'schools', $schoolId, "Création de l'établissement « {$schoolName} » ({$schoolCode}) et de son Directeur {$firstName} {$lastName}");
+            $tracksSummary = !empty($selectedTracks) ? implode(', ', $selectedTracks) : 'Aucun (sans Lycée)';
+            Audit::log($schoolId, $directorId, 'REGISTER_SCHOOL', 'schools', $schoolId, "Création de l'établissement « {$schoolName} » ({$schoolCode}) — Cycles: " . implode(', ', $cycles) . " | Filières Lycée: {$tracksSummary}");
 
             return [
                 'success'     => true,
