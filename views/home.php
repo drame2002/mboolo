@@ -457,6 +457,9 @@ $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
                 <a href="<?= baseUrl('index.php?page=login') ?>" class="btn btn-outline btn-sm">
                     🔑 Connexion
                 </a>
+                <a href="<?= baseUrl('index.php?page=register_school') ?>" class="btn btn-outline btn-sm">
+                    🏫 Inscrire une École
+                </a>
                 <a href="<?= baseUrl('index.php?page=register') ?>" class="btn btn-primary btn-sm">
                     📝 Inscription
                 </a>

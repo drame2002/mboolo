@@ -516,12 +516,49 @@ $firstNotifId = (int)$parentNotifs[0]['id'];
 $markRes = NotificationService::markAsRead(1, $testParentId, $firstNotifId);
 assertTest($markRes === true, "La notification peut être marquée comme consultée/lue par le parent");
 
+// -----------------------------------------------------------------------------
+// 14. INSCRIPTION D'UN NOUVEL ÉTABLISSEMENT + DIRECTEUR INDÉPENDANT
+// -----------------------------------------------------------------------------
+echo "\n14. CRÉATION D'UN NOUVEL ÉTABLISSEMENT ET DE SON DIRECTEUR INDÉPENDANT :\n";
+$uniqSuffix = time() . rand(10, 99);
+$newSchoolRes = SchoolService::registerSchoolWithDirector([
+    'school_name'      => "Institut Test {$uniqSuffix}",
+    'school_code'      => "TST-{$uniqSuffix}",
+    'school_address'   => 'Quartier Escale, Thiès',
+    'school_phone'     => '+221 33 951 00 00',
+    'school_email'     => "contact{$uniqSuffix}@test-school.sn",
+    'slogan'           => 'Savoir et Rigueur',
+    'cycles'           => ['Elementaire', 'College'],
+    'first_name'       => 'Moussa',
+    'last_name'        => 'DIALLO',
+    'username'         => "dir_test_{$uniqSuffix}",
+    'email'            => "dir{$uniqSuffix}@test-school.sn",
+    'phone'            => '+221 77 111 22 33',
+    'gender'           => 'M',
+    'password'         => 'secret123',
+    'confirm_password' => 'secret123'
+]);
+assertTest($newSchoolRes['success'] === true && !empty($newSchoolRes['school_id']), "Création réussie d'un nouvel établissement avec son Directeur indépendant");
+
+$newSchoolId = (int)$newSchoolRes['school_id'];
+$newClassesCount = (int)$pdo->query("SELECT COUNT(*) FROM classes WHERE school_id = {$newSchoolId}")->fetchColumn();
+assertTest($newClassesCount === 10, "Initialisation automatique des classes des cycles choisis (6 Élémentaire + 4 Collège = {$newClassesCount})");
+
+$loginNewDir = Auth::attempt($newSchoolId, "dir{$uniqSuffix}@test-school.sn", 'secret123', 'directeur');
+assertTest($loginNewDir['success'] === true, "Le nouveau Directeur se connecte immédiatement sur son établissement");
+
+$crossLogin = Auth::attempt(1, "dir{$uniqSuffix}@test-school.sn", 'secret123', 'directeur');
+assertTest($crossLogin['success'] === false, "Le nouveau Directeur est rejeté s'il tente de se connecter sur un autre établissement");
+
+// Nettoyage de l'établissement temporaire de test (cascade sur users, classes, subjects)
+$pdo->prepare("DELETE FROM schools WHERE id = ?")->execute([$newSchoolId]);
+
 echo "\n======================================================================\n";
 echo "   RÉSULTATS DES TESTS : {$passed} SUCCÈS, {$failed} ÉCHECS\n";
 echo "======================================================================\n\n";
 
 if ($failed === 0) {
-    echo ">>> TOUTES LES 13 SPÉCIFICATIONS DU PROJET MBOOLO (DONT NOTIFICATIONS PARENTS SMS/WHATSAPP & SURVEILLANT) SONT VALIDÉES À 100% ! <<<\n\n";
+    echo ">>> TOUTES LES 14 SPÉCIFICATIONS DU PROJET MBOOLO SONT VALIDÉES À 100% ! <<<\n\n";
     exit(0);
 } else {
     echo ">>> DES TESTS ONT ÉCHOUÉ <<<\n\n";

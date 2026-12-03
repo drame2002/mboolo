@@ -130,7 +130,11 @@ $pageTitle = "Connexion Sécurisée";
             <div style="text-align: center; margin-top: 20px; font-size: 13px; color: var(--text-muted);">
                 Vous n'avez pas encore de compte ? <br>
                 <a href="<?= baseUrl('index.php?page=register') ?>" style="font-weight: 700; color: var(--primary-light);">
-                    Créer un nouveau compte utilisateur &rarr;
+                    Créer un compte utilisateur &rarr;
+                </a>
+                <span style="margin: 0 6px;">|</span>
+                <a href="<?= baseUrl('index.php?page=register_school') ?>" style="font-weight: 700; color: #10b981;">
+                    🏫 Inscrire une nouvelle école &rarr;
                 </a>
             </div>
             <div style="text-align: center; margin-top: 14px;">

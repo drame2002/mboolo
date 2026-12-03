@@ -59,6 +59,18 @@ if ($action) {
             }
             exit;
 
+        case 'register_school':
+            require_once __DIR__ . '/../src/SchoolService.php';
+            $res = SchoolService::registerSchoolWithDirector($_POST, $_FILES['logo'] ?? null);
+            if ($res['success']) {
+                setFlash('success', $res['message']);
+                header("Location: " . baseUrl('index.php?page=login'));
+            } else {
+                setFlash('danger', $res['message']);
+                header("Location: " . baseUrl('index.php?page=register_school'));
+            }
+            exit;
+
         case 'create_announcement':
             Auth::requireRole(['directeur']);
             $res = CommunicationService::createAnnouncement(Auth::schoolId(), Auth::id(), $_POST);
@@ -287,6 +299,15 @@ if ($page === 'register') {
         exit;
     }
     require __DIR__ . '/../views/auth/register.php';
+    exit;
+}
+
+if ($page === 'register_school') {
+    if (Auth::check()) {
+        header("Location: " . baseUrl('index.php?page=dashboard'));
+        exit;
+    }
+    require __DIR__ . '/../views/auth/register_school.php';
     exit;
 }
 

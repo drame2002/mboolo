@@ -101,6 +101,10 @@ $pageTitle = "Création de Compte";
                                 </option>
                             <?php endforeach; ?>
                         </select>
+                        <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px;">
+                            Votre école n'est pas dans la liste ?
+                            <a href="<?= baseUrl('index.php?page=register_school') ?>" style="font-weight: 700; color: var(--primary-light);">Inscrire un nouvel établissement &rarr;</a>
+                        </div>
                     </div>
 
                     <div class="form-group">
