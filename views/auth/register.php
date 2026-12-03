@@ -60,6 +60,72 @@ $pageTitle = "Création de Compte";
             padding: 18px;
             margin-bottom: 18px;
         }
+        .student-section-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: #1e40af;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        [data-theme="dark"] .student-section-title {
+            color: var(--primary-light);
+        }
+        .parent-section-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: #7e22ce;
+            margin-bottom: 12px;
+        }
+        [data-theme="dark"] .parent-section-title {
+            color: #c084fc;
+        }
+        .admin-security-box {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+        [data-theme="dark"] .admin-security-box {
+            background: #141108;
+            border-color: #78350f;
+        }
+        .admin-security-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: #b45309;
+            margin-bottom: 8px;
+        }
+        [data-theme="dark"] .admin-security-title {
+            color: #fbbf24;
+        }
+        .admin-security-text {
+            font-size: 12px;
+            color: #92400e;
+            margin-bottom: 12px;
+        }
+        [data-theme="dark"] .admin-security-text {
+            color: #fde68a;
+        }
+        .admin-security-cta {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #fcd34d;
+            font-size: 12px;
+            color: #92400e;
+        }
+        [data-theme="dark"] .admin-security-cta {
+            border-top-color: #78350f;
+            color: #fde68a;
+        }
+        .admin-security-link {
+            font-weight: 800;
+            color: #b45309;
+            text-decoration: underline;
+        }
+        [data-theme="dark"] .admin-security-link {
+            color: #fbbf24;
+        }
     </style>
 </head>
 <body>
@@ -118,7 +184,7 @@ $pageTitle = "Création de Compte";
 
                 <!-- Section spécifique ÉLÈVE (Cycle, Classe, Séries complètes S, L, G, T) -->
                 <div id="student-section" class="conditional-box">
-                    <div style="font-weight: 700; font-size: 13px; color: #1e40af; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
+                    <div class="student-section-title">
                         <span>🎓 Informations Scolaires de l'Élève</span>
                         <span id="cycle-badge" class="badge badge-info" style="font-size: 11px;">Lycée</span>
                     </div>
@@ -188,7 +254,7 @@ $pageTitle = "Création de Compte";
 
                 <!-- Section spécifique PARENT (Spécification 7) -->
                 <div id="parent-section" class="conditional-box" style="display: none;">
-                    <div style="font-weight: 700; font-size: 13px; color: #7e22ce; margin-bottom: 12px;">
+                    <div class="parent-section-title">
                         👨‍👩‍👧 Rapprochement avec un Enfant
                     </div>
                     <div class="form-row">
@@ -208,20 +274,20 @@ $pageTitle = "Création de Compte";
                 </div>
 
                 <!-- Section de Vérification Administrative (Spécification 2 : Protection contre les accès non autorisés) -->
-                <div id="admin-security-section" class="conditional-box" style="display: none; background: #fffbeb; border-color: #fef3c7;">
-                    <div style="font-weight: 700; font-size: 13px; color: #b45309; margin-bottom: 8px;">
+                <div id="admin-security-section" class="conditional-box admin-security-box" style="display: none;">
+                    <div class="admin-security-title">
                         🔒 Habilitation et Vérification Institutionnelle
                     </div>
-                    <p style="font-size: 12px; color: #92400e; margin-bottom: 12px;">
+                    <p class="admin-security-text">
                         La création d'un compte de Direction ou de Secrétariat requiert un code d'habilitation officiel afin d'empêcher les accès non autorisés.
                     </p>
                     <div class="form-group">
                         <label class="form-label" for="admin_access_code">Code d'Habilitation Administrative *</label>
                         <input type="password" name="admin_access_code" id="admin_access_code" class="form-control" placeholder="Entrez le code officiel">
                     </div>
-                    <div id="director-only-school-cta" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fcd34d; font-size: 12px; color: #92400e;">
+                    <div id="director-only-school-cta" class="admin-security-cta">
                         👔 Vous êtes Directeur et votre établissement n'est pas encore enregistré ?
-                        <a href="<?= baseUrl('index.php?page=register_school') ?>" style="font-weight: 800; color: #b45309; text-decoration: underline;">Inscrire mon établissement (Directeur uniquement) &rarr;</a>
+                        <a href="<?= baseUrl('index.php?page=register_school') ?>" class="admin-security-link">Inscrire mon établissement (Directeur uniquement) &rarr;</a>
                     </div>
                 </div>
 

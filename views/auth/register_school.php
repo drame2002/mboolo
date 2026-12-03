@@ -76,10 +76,17 @@ $pageTitle = "Inscrire un Nouvel Établissement (Directeur)";
             border-radius: var(--radius-sm);
             border: 1px solid var(--border);
             background: var(--bg-card);
+            color: var(--text-main);
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        [data-theme="dark"] .cycle-pill,
+        [data-theme="dark"] .track-pill {
+            background: #141416;
+            border-color: #2e2e34;
+            color: #f4f4f5;
         }
         .track-pill {
             padding: 6px 12px;
