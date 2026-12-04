@@ -56,7 +56,7 @@ if ($action) {
 
             $res = Auth::attempt($schoolId, $identifier, $password, $role);
             if ($res['success']) {
-                setFlash('success', "Bienvenue sur MBOOLO, {$res['user']['first_name']} !");
+                setFlash('success', "Bienvenue sur SCOLINK, {$res['user']['first_name']} !");
                 header("Location: " . baseUrl('index.php?page=dashboard'));
             } else {
                 setFlash('danger', $res['message']);
@@ -263,7 +263,7 @@ if ($action) {
         case 'download_backup':
             Auth::requireRole(['directeur']);
             $backupContent = BackupService::generateSqlBackup(Auth::schoolId());
-            $filename = 'backup_mboolo_school_' . Auth::schoolId() . '_' . date('Ymd_His') . '.sql';
+            $filename = 'backup_scolink_school_' . Auth::schoolId() . '_' . date('Ymd_His') . '.sql';
             
             header('Content-Type: application/sql');
             header('Content-Disposition: attachment; filename="' . $filename . '"');
