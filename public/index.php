@@ -110,6 +110,37 @@ if ($action) {
             header("Location: " . baseUrl('index.php?page=director_school_settings'));
             exit;
 
+        case 'deactivate_school':
+            Auth::requireRole(['directeur']);
+            $res = SchoolService::deactivateSchool(Auth::schoolId(), Auth::id(), $_POST['password'] ?? '');
+            if ($res['success']) {
+                unset($_SESSION['mboolo_user'], $_SESSION['mboolo_school']);
+                setFlash('success', $res['message']);
+                header("Location: " . baseUrl('index.php?page=login'));
+            } else {
+                setFlash('danger', $res['message']);
+                header("Location: " . baseUrl('index.php?page=director_school_settings'));
+            }
+            exit;
+
+        case 'delete_school':
+            Auth::requireRole(['directeur']);
+            $res = SchoolService::deleteSchoolPermanently(
+                Auth::schoolId(),
+                Auth::id(),
+                $_POST['password'] ?? '',
+                $_POST['confirm_text'] ?? ''
+            );
+            if ($res['success']) {
+                unset($_SESSION['mboolo_user'], $_SESSION['mboolo_school']);
+                setFlash('success', $res['message']);
+                header("Location: " . baseUrl('index.php?page=home'));
+            } else {
+                setFlash('danger', $res['message']);
+                header("Location: " . baseUrl('index.php?page=director_school_settings'));
+            }
+            exit;
+
         case 'create_evaluation':
             Auth::requireRole(['professeur']);
             $res = AcademicService::createEvaluation(Auth::schoolId(), Auth::id(), $_POST);

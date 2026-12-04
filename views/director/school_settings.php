@@ -130,6 +130,60 @@ require_once __DIR__ . '/../../templates/header.php';
     </div>
 </div>
 
+<!-- Zone de Contrôle & Fermeture de l'Établissement (Directeur uniquement) -->
+<div class="card" style="margin-top: 24px; border: 1px solid rgba(239, 68, 68, 0.35);">
+    <div class="card-header" style="border-bottom: 1px solid rgba(239, 68, 68, 0.2);">
+        <h3 class="card-title" style="color: #ef4444;">⚠️ Zone de Contrôle & Fermeture de l'Établissement</h3>
+    </div>
+    <div class="card-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+            <!-- Option 1 : Désactiver / Déconnecter l'école -->
+            <div style="padding: 18px; border-radius: var(--radius-md); border: 1px solid rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.05);">
+                <h4 style="font-size: 15px; font-weight: 800; color: #f59e0b; margin-bottom: 8px;">
+                    ⏸️ Désactiver / Déconnecter l'établissement
+                </h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                    Suspend immédiatement l'accès à l'établissement pour tous les utilisateurs (directeur, professeurs, élèves, parents) et ferme votre session. <strong>Les données restent conservées</strong> en base.
+                </p>
+                <form action="<?= baseUrl('index.php?action=deactivate_school') ?>" method="POST" onsubmit="return confirm('Confirmez-vous la désactivation de cet établissement ? Vous serez immédiatement déconnecté.');">
+                    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
+                    <div class="form-group">
+                        <label class="form-label" for="deactivate_password">Mot de passe Directeur *</label>
+                        <input type="password" name="password" id="deactivate_password" class="form-control" required placeholder="Votre mot de passe actuel">
+                    </div>
+                    <button type="submit" class="btn btn-sm" style="background: #f59e0b; color: #000000; font-weight: 700; border: none; padding: 10px 16px;">
+                        ⏸️ Désactiver et Déconnecter l'école
+                    </button>
+                </form>
+            </div>
+
+            <!-- Option 2 : Supprimer définitivement l'école -->
+            <div style="padding: 18px; border-radius: var(--radius-md); border: 1px solid rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.05);">
+                <h4 style="font-size: 15px; font-weight: 800; color: #ef4444; margin-bottom: 8px;">
+                    🗑️ Supprimer définitivement l'établissement
+                </h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                    Action <strong>irréversible</strong> : supprime l'établissement ainsi que toutes ses classes, élèves, notes, paiements et comptes associés.
+                </p>
+                <form action="<?= baseUrl('index.php?action=delete_school') ?>" method="POST" onsubmit="return confirm('ATTENTION : Cette action est DÉFINITIVE et supprimera toutes les données de votre école. Continuer ?');">
+                    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
+                    <div class="form-group">
+                        <label class="form-label" for="delete_confirm_text">Tapez « SUPPRIMER » pour confirmer *</label>
+                        <input type="text" name="confirm_text" id="delete_confirm_text" class="form-control" required placeholder="SUPPRIMER" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="delete_password">Mot de passe Directeur *</label>
+                        <input type="password" name="password" id="delete_password" class="form-control" required placeholder="Votre mot de passe actuel">
+                    </div>
+                    <button type="submit" class="btn btn-sm" style="background: #ef4444; color: #ffffff; font-weight: 700; border: none; padding: 10px 16px;">
+                        🗑️ Supprimer Définitivement l'École
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 // Prévisualisation instantanée du logo sélectionné avant enregistrement
 function previewSelectedLogo(input) {

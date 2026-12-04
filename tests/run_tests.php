@@ -614,8 +614,25 @@ assertTest($loginNewDir['success'] === true, "Le nouveau Directeur se connecte i
 $crossLogin = Auth::attempt(1, "dir{$uniqSuffix}@test-school.sn", 'secret123', 'directeur');
 assertTest($crossLogin['success'] === false, "Le nouveau Directeur est rejeté s'il tente de se connecter sur un autre établissement");
 
-// Nettoyage de l'établissement temporaire de test (cascade sur users, classes, subjects)
-$pdo->prepare("DELETE FROM schools WHERE id = ?")->execute([$newSchoolId]);
+// 14.5 Désactivation (déconnexion) et Suppression définitive d'un établissement par son Directeur
+$newDirectorId = (int)$newSchoolRes['director_id'];
+$badDeact = SchoolService::deactivateSchool($newSchoolId, $newDirectorId, 'mauvaismdp');
+assertTest($badDeact['success'] === false, "Refus de désactiver l'établissement avec un mauvais mot de passe Directeur");
+
+$okDeact = SchoolService::deactivateSchool($newSchoolId, $newDirectorId, 'secret123');
+assertTest($okDeact['success'] === true, "Désactivation réussie de l'établissement par son Directeur");
+
+$loginAfterDeact = Auth::attempt($newSchoolId, "dir{$uniqSuffix}@test-school.sn", 'secret123', 'directeur');
+assertTest($loginAfterDeact['success'] === false, "Connexion bloquée une fois l'établissement désactivé");
+
+$badDel = SchoolService::deleteSchoolPermanently($newSchoolId, $newDirectorId, 'secret123', 'OUI');
+assertTest($badDel['success'] === false, "Refus de suppression définitive sans taper exactement 'SUPPRIMER'");
+
+$okDel = SchoolService::deleteSchoolPermanently($newSchoolId, $newDirectorId, 'secret123', 'SUPPRIMER');
+assertTest($okDel['success'] === true, "Suppression définitive réussie de l'établissement et de ses données associées");
+
+$schoolStillExists = (int)$pdo->query("SELECT COUNT(*) FROM schools WHERE id = {$newSchoolId}")->fetchColumn();
+assertTest($schoolStillExists === 0, "Vérification en base : l'établissement supprimé n'existe plus");
 
 echo "\n======================================================================\n";
 echo "   RÉSULTATS DES TESTS : {$passed} SUCCÈS, {$failed} ÉCHECS\n";

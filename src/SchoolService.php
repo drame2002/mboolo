@@ -369,4 +369,90 @@ class SchoolService {
             return ['success' => false, 'message' => "Erreur lors de la mise à jour : " . $e->getMessage()];
         }
     }
+
+    /**
+     * Vérifie que l'utilisateur est bien le Directeur actif de l'école et que son mot de passe est exact
+     */
+    private static function verifyDirectorPassword(int $schoolId, int $directorId, string $password): array {
+        if (empty($password)) {
+            return ['success' => false, 'message' => "Veuillez saisir votre mot de passe Directeur pour confirmer cette action."];
+        }
+
+        $pdo = getDbConnection();
+        $stmt = $pdo->prepare("SELECT id, password_hash, first_name, last_name FROM `users` WHERE `id` = ? AND `school_id` = ? AND `role` = 'directeur' AND `is_active` = 1 LIMIT 1");
+        $stmt->execute([$directorId, $schoolId]);
+        $director = $stmt->fetch();
+
+        if (!$director || !password_verify($password, $director['password_hash'])) {
+            return ['success' => false, 'message' => "Mot de passe Directeur incorrect. Opération annulée."];
+        }
+
+        return ['success' => true, 'director' => $director];
+    }
+
+    /**
+     * Désactiver / déconnecter un établissement (is_active = 0) sans supprimer ses données
+     */
+    public static function deactivateSchool(int $schoolId, int $directorId, string $password): array {
+        $check = self::verifyDirectorPassword($schoolId, $directorId, $password);
+        if (!$check['success']) {
+            return $check;
+        }
+
+        $pdo = getDbConnection();
+        try {
+            $school = self::getSchoolById($schoolId);
+            if (!$school) {
+                return ['success' => false, 'message' => "Établissement introuvable."];
+            }
+
+            Audit::log($schoolId, $directorId, 'DEACTIVATE_SCHOOL', 'schools', $schoolId, "Désactivation de l'établissement « {$school['name']} » par le Directeur");
+
+            $stmt = $pdo->prepare("UPDATE `schools` SET `is_active` = 0 WHERE `id` = ?");
+            $stmt->execute([$schoolId]);
+
+            return ['success' => true, 'message' => "L'établissement « {$school['name']} » a été désactivé et déconnecté. Aucun utilisateur ne peut plus y accéder."];
+        } catch (Exception $e) {
+            return ['success' => false, 'message' => "Erreur lors de la désactivation : " . $e->getMessage()];
+        }
+    }
+
+    /**
+     * Supprimer définitivement un établissement et toutes ses données associées (ON DELETE CASCADE)
+     */
+    public static function deleteSchoolPermanently(int $schoolId, int $directorId, string $password, string $confirmText): array {
+        if (strtoupper(trim($confirmText)) !== 'SUPPRIMER') {
+            return ['success' => false, 'message' => "Veuillez taper exactement « SUPPRIMER » pour confirmer la suppression définitive."];
+        }
+
+        $check = self::verifyDirectorPassword($schoolId, $directorId, $password);
+        if (!$check['success']) {
+            return $check;
+        }
+
+        $pdo = getDbConnection();
+        try {
+            $school = self::getSchoolById($schoolId);
+            if (!$school) {
+                return ['success' => false, 'message' => "Établissement introuvable."];
+            }
+
+            $logoPath = $school['logo_path'] ?? null;
+
+            $stmt = $pdo->prepare("DELETE FROM `schools` WHERE `id` = ?");
+            $stmt->execute([$schoolId]);
+
+            // Nettoyer le fichier logo personnalisé s'il existe
+            if (!empty($logoPath) && strpos($logoPath, 'uploads/logos/') === 0) {
+                $fullLogoPath = __DIR__ . '/../public/' . $logoPath;
+                if (file_exists($fullLogoPath) && is_file($fullLogoPath)) {
+                    @unlink($fullLogoPath);
+                }
+            }
+
+            return ['success' => true, 'message' => "L'établissement « {$school['name']} » et toutes ses données ont été supprimés définitivement."];
+        } catch (Exception $e) {
+            return ['success' => false, 'message' => "Erreur lors de la suppression : " . $e->getMessage()];
+        }
+    }
 }
