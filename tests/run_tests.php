@@ -89,6 +89,10 @@ $fakeAdmin = [
 $regFake = Auth::register($fakeAdmin);
 assertTest($regFake['success'] === false, "Blocage d'une inscription de directeur sans code d'habilitation officiel");
 
+// Test suggestion automatique d'identifiants disponibles
+$suggestions = Auth::suggestUsernames(1, 'Fatou', 'DIOP', 'eleve');
+assertTest(count($suggestions) >= 3 && !in_array('fatou_diop', $suggestions, true), "Suggestion automatique d'identifiants uniques disponibles (" . implode(', ', $suggestions) . ")");
+
 // --- TEST 3 : ESPACE DIRECTEUR ---
 echo "\n3. ESPACE DIRECTEUR (Spécification 3) :\n";
 // Publication d'un communiqué

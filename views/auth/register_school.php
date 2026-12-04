@@ -114,6 +114,49 @@ $pageTitle = "Inscrire un Nouvel Établissement (Directeur)";
             display: none;
             margin-bottom: 18px;
         }
+        .username-suggestions-wrap {
+            display: none;
+            margin-top: 8px;
+        }
+        .username-suggestions-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .username-suggestions-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .username-chip {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+            border-radius: 16px;
+            padding: 3px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .username-chip:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+        [data-theme="dark"] .username-chip {
+            background: #172554;
+            border-color: #1e40af;
+            color: #93c5fd;
+        }
+        [data-theme="dark"] .username-chip:hover {
+            background: #2563eb;
+            border-color: #3b82f6;
+            color: #ffffff;
+        }
     </style>
 </head>
 <body>
@@ -282,6 +325,13 @@ $pageTitle = "Inscrire un Nouvel Établissement (Directeur)";
                         <div class="form-group">
                             <label class="form-label" for="username">Identifiant de connexion *</label>
                             <input type="text" name="username" id="username" class="form-control" required minlength="4" maxlength="30" placeholder="ex: dir_drame (sans espaces)">
+                            <div id="username-suggestions-wrap" class="username-suggestions-wrap">
+                                <div class="username-suggestions-label">
+                                    <span>💡 Identifiants proposés :</span>
+                                    <button type="button" onclick="fetchDirectorUsernameSuggestions()" style="background: none; border: none; color: var(--primary-light); font-size: 11px; font-weight: 700; cursor: pointer;">↻ Actualiser</button>
+                                </div>
+                                <div id="username-suggestions-list" class="username-suggestions-list"></div>
+                            </div>
                             <div class="field-error" id="err-username"></div>
                         </div>
                         <div class="form-group">
@@ -490,6 +540,57 @@ document.getElementById('registerSchoolForm').addEventListener('submit', functio
         banner.style.display = 'none';
     }
 });
+
+let dirSuggestTimer = null;
+function scheduleDirectorSuggestions() {
+    clearTimeout(dirSuggestTimer);
+    dirSuggestTimer = setTimeout(fetchDirectorUsernameSuggestions, 250);
+}
+
+function fetchDirectorUsernameSuggestions() {
+    const firstName = document.getElementById('first_name').value.trim();
+    const lastName = document.getElementById('last_name').value.trim();
+    const wrap = document.getElementById('username-suggestions-wrap');
+    const list = document.getElementById('username-suggestions-list');
+
+    if (firstName.length < 2 && lastName.length < 2) {
+        wrap.style.display = 'none';
+        list.innerHTML = '';
+        return;
+    }
+
+    const url = '<?= baseUrl('index.php?action=suggest_username') ?>'
+        + '&school_id=0'
+        + '&first_name=' + encodeURIComponent(firstName)
+        + '&last_name=' + encodeURIComponent(lastName)
+        + '&role=directeur';
+
+    fetch(url)
+        .then(r => r.json())
+        .then(data => {
+            if (!data.suggestions || data.suggestions.length === 0) {
+                wrap.style.display = 'none';
+                return;
+            }
+            list.innerHTML = '';
+            data.suggestions.forEach(s => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'username-chip';
+                btn.textContent = s;
+                btn.onclick = function() {
+                    document.getElementById('username').value = s;
+                    setFieldError('username', '');
+                };
+                list.appendChild(btn);
+            });
+            wrap.style.display = 'block';
+        })
+        .catch(() => {});
+}
+
+document.getElementById('first_name').addEventListener('input', scheduleDirectorSuggestions);
+document.getElementById('last_name').addEventListener('input', scheduleDirectorSuggestions);
 </script>
 </body>
 </html>

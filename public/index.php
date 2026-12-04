@@ -17,6 +17,20 @@ require_once __DIR__ . '/../src/BackupService.php';
 $action = $_GET['action'] ?? null;
 $page = $_GET['page'] ?? 'home';
 
+// Endpoint JSON en lecture seule : suggestion d'identifiants disponibles
+if ($action === 'suggest_username') {
+    header('Content-Type: application/json; charset=utf-8');
+    $schoolId = (int)($_GET['school_id'] ?? 0);
+    $firstName = trim($_GET['first_name'] ?? '');
+    $lastName = trim($_GET['last_name'] ?? '');
+    $role = trim($_GET['role'] ?? '');
+    echo json_encode([
+        'success'     => true,
+        'suggestions' => Auth::suggestUsernames($schoolId, $firstName, $lastName, $role)
+    ]);
+    exit;
+}
+
 // =========================================================================
 // TRAITEMENT DES ACTIONS (POST)
 // =========================================================================
