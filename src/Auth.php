@@ -171,6 +171,29 @@ class Auth {
             return ['success' => false, 'message' => "Veuillez renseigner tous les champs obligatoires."];
         }
 
+        // Vérification établissement actif
+        $stmtSch = $pdo->prepare("SELECT id FROM `schools` WHERE `id` = ? AND `is_active` = 1 LIMIT 1");
+        $stmtSch->execute([$schoolId]);
+        if (!$stmtSch->fetch()) {
+            return ['success' => false, 'message' => "L'établissement sélectionné est introuvable ou inactif."];
+        }
+
+        if (mb_strlen($firstName) < 2 || !preg_match('/\p{L}/u', $firstName)) {
+            return ['success' => false, 'message' => "Le prénom est invalide (minimum 2 lettres)."];
+        }
+        if (mb_strlen($lastName) < 2 || !preg_match('/\p{L}/u', $lastName)) {
+            return ['success' => false, 'message' => "Le nom est invalide (minimum 2 lettres)."];
+        }
+        if (!preg_match('/^[a-zA-Z0-9._-]{4,30}$/', $username)) {
+            return ['success' => false, 'message' => "L'identifiant de connexion doit contenir entre 4 et 30 caractères sans espaces (lettres, chiffres, '.', '_' ou '-')."];
+        }
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'message' => "L'adresse e-mail renseignée n'est pas valide."];
+        }
+        if ($phone !== '' && (!preg_match('/^\+?[0-9\s\-\(\)]{8,25}$/', $phone) || strlen(preg_replace('/\D/', '', $phone)) < 8)) {
+            return ['success' => false, 'message' => "Le numéro de téléphone renseigné est invalide (minimum 8 chiffres)."];
+        }
+
         if ($password !== $confirmPassword) {
             return ['success' => false, 'message' => "Les mots de passe ne correspondent pas."];
         }
