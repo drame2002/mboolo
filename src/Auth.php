@@ -390,6 +390,139 @@ class Auth {
         return array_slice($valid, 0, 4);
     }
 
+    /**
+     * Demande de réinitialisation de mot de passe (Multi-Tenant)
+     */
+    public static function requestPasswordReset(int $schoolId, string $identifier): array {
+        $identifier = trim($identifier);
+        if (empty($schoolId) || empty($identifier)) {
+            return ['success' => false, 'message' => "Veuillez sélectionner votre établissement et saisir votre identifiant ou e-mail."];
+        }
+
+        $pdo = getDbConnection();
+        $stmtSchool = $pdo->prepare("SELECT id, name FROM `schools` WHERE `id` = ? AND `is_active` = 1 LIMIT 1");
+        $stmtSchool->execute([$schoolId]);
+        $school = $stmtSchool->fetch();
+        if (!$school) {
+            return ['success' => false, 'message' => "Établissement scolaire introuvable ou inactif."];
+        }
+
+        $stmtUser = $pdo->prepare("
+            SELECT id, username, email, first_name, last_name, role
+            FROM `users`
+            WHERE `school_id` = ? AND (`username` = ? OR `email` = ?) AND `is_active` = 1
+            LIMIT 1
+        ");
+        $stmtUser->execute([$schoolId, $identifier, $identifier]);
+        $user = $stmtUser->fetch();
+
+        if (!$user) {
+            return ['success' => false, 'message' => "Aucun compte actif trouvé avec cet identifiant ou e-mail dans cet établissement."];
+        }
+
+        try {
+            $rawToken = bin2hex(random_bytes(32));
+            $tokenHash = hash('sha256', $rawToken);
+
+            // Invalider les anciens jetons non utilisés pour cet utilisateur
+            $pdo->prepare("UPDATE `password_resets` SET `used_at` = NOW() WHERE `user_id` = ? AND `used_at` IS NULL")->execute([$user['id']]);
+
+            // Créer le nouveau jeton (valide 30 minutes)
+            $stmtIns = $pdo->prepare("
+                INSERT INTO `password_resets` (`school_id`, `user_id`, `token`, `expires_at`)
+                VALUES (?, ?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))
+            ");
+            $stmtIns->execute([$schoolId, $user['id'], $tokenHash]);
+
+            Audit::log($schoolId, $user['id'], 'PASSWORD_RESET_REQUEST', 'users', $user['id'], "Demande de réinitialisation de mot de passe pour {$user['username']}");
+
+            // Masquer partiellement l'e-mail pour affichage sécurisé
+            $parts = explode('@', $user['email']);
+            $maskedEmail = substr($parts[0], 0, 2) . '***@' . ($parts[1] ?? '');
+
+            return [
+                'success'     => true,
+                'reset_token' => $rawToken,
+                'email'       => $user['email'],
+                'masked_email'=> $maskedEmail,
+                'first_name'  => $user['first_name'],
+                'school_name' => $school['name'],
+                'message'     => "Un lien de récupération valide 30 minutes a été généré pour {$maskedEmail}."
+            ];
+        } catch (Exception $e) {
+            return ['success' => false, 'message' => "Erreur lors de la génération du lien de récupération : " . $e->getMessage()];
+        }
+    }
+
+    /**
+     * Vérifie la validité d'un jeton de réinitialisation de mot de passe
+     */
+    public static function verifyResetToken(string $rawToken): ?array {
+        $rawToken = trim($rawToken);
+        if (strlen($rawToken) !== 64 || !ctype_xdigit($rawToken)) {
+            return null;
+        }
+
+        $pdo = getDbConnection();
+        $tokenHash = hash('sha256', $rawToken);
+
+        $stmt = $pdo->prepare("
+            SELECT pr.id as reset_id, pr.school_id, pr.user_id, pr.expires_at,
+                   u.username, u.email, u.first_name, u.last_name, u.role,
+                   s.name as school_name
+            FROM `password_resets` pr
+            JOIN `users` u ON pr.user_id = u.id
+            JOIN `schools` s ON pr.school_id = s.id
+            WHERE pr.token = ?
+              AND pr.used_at IS NULL
+              AND pr.expires_at > NOW()
+              AND u.is_active = 1
+              AND s.is_active = 1
+            LIMIT 1
+        ");
+        $stmt->execute([$tokenHash]);
+        $row = $stmt->fetch();
+        return $row ?: null;
+    }
+
+    /**
+     * Réinitialise le mot de passe à l'aide d'un jeton valide
+     */
+    public static function resetPasswordWithToken(string $rawToken, string $newPassword, string $confirmPassword): array {
+        if (strlen($newPassword) < 6) {
+            return ['success' => false, 'message' => "Le nouveau mot de passe doit comporter au moins 6 caractères."];
+        }
+        if ($newPassword !== $confirmPassword) {
+            return ['success' => false, 'message' => "Les deux mots de passe ne correspondent pas."];
+        }
+
+        $resetInfo = self::verifyResetToken($rawToken);
+        if (!$resetInfo) {
+            return ['success' => false, 'message' => "Ce lien de réinitialisation est invalide ou a expiré. Veuillez faire une nouvelle demande."];
+        }
+
+        $pdo = getDbConnection();
+        try {
+            $pdo->beginTransaction();
+
+            $newHash = password_hash($newPassword, PASSWORD_BCRYPT);
+            $pdo->prepare("UPDATE `users` SET `password_hash` = ? WHERE `id` = ? AND `school_id` = ?")
+                ->execute([$newHash, $resetInfo['user_id'], $resetInfo['school_id']]);
+
+            $pdo->prepare("UPDATE `password_resets` SET `used_at` = NOW() WHERE `id` = ?")
+                ->execute([$resetInfo['reset_id']]);
+
+            $pdo->commit();
+
+            Audit::log($resetInfo['school_id'], $resetInfo['user_id'], 'PASSWORD_RESET_SUCCESS', 'users', $resetInfo['user_id'], "Mot de passe réinitialisé avec succès pour {$resetInfo['username']}");
+
+            return ['success' => true, 'message' => "Votre mot de passe a été réinitialisé avec succès ! Vous pouvez maintenant vous connecter."];
+        } catch (Exception $e) {
+            $pdo->rollBack();
+            return ['success' => false, 'message' => "Erreur lors de la réinitialisation : " . $e->getMessage()];
+        }
+    }
+
     public static function logout(): void {
         if (self::check()) {
             Audit::log(self::schoolId() ?? 1, self::id(), 'LOGOUT', 'users', self::id(), "Déconnexion de l'utilisateur");

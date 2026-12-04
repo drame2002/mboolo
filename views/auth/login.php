@@ -118,7 +118,12 @@ $pageTitle = "Connexion Sécurisée";
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="password">Mot de passe</label>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label class="form-label" for="password" style="margin-bottom: 0;">Mot de passe</label>
+                        <a href="<?= baseUrl('index.php?page=forgot_password') ?>" style="font-size: 12px; font-weight: 700; color: var(--primary-light); text-decoration: none;">
+                            Mot de passe oublié ?
+                        </a>
+                    </div>
                     <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required>
                 </div>
 

@@ -87,6 +87,37 @@ if ($action) {
             }
             exit;
 
+        case 'forgot_password':
+            $schoolId = (int)($_POST['school_id'] ?? 0);
+            $identifier = trim($_POST['identifier'] ?? '');
+            $res = Auth::requestPasswordReset($schoolId, $identifier);
+            if ($res['success']) {
+                $_SESSION['mboolo_reset_preview'] = [
+                    'token'       => $res['reset_token'],
+                    'first_name'  => $res['first_name'],
+                    'school_name' => $res['school_name'],
+                ];
+                setFlash('success', $res['message']);
+            } else {
+                setFlash('danger', $res['message']);
+            }
+            header("Location: " . baseUrl('index.php?page=forgot_password'));
+            exit;
+
+        case 'reset_password':
+            $token = trim($_POST['token'] ?? '');
+            $password = $_POST['password'] ?? '';
+            $confirmPassword = $_POST['confirm_password'] ?? '';
+            $res = Auth::resetPasswordWithToken($token, $password, $confirmPassword);
+            if ($res['success']) {
+                setFlash('success', $res['message']);
+                header("Location: " . baseUrl('index.php?page=login'));
+            } else {
+                setFlash('danger', $res['message']);
+                header("Location: " . baseUrl('index.php?page=reset_password&token=' . urlencode($token)));
+            }
+            exit;
+
         case 'create_announcement':
             Auth::requireRole(['directeur']);
             $res = CommunicationService::createAnnouncement(Auth::schoolId(), Auth::id(), $_POST);
@@ -355,6 +386,24 @@ if ($page === 'register_school') {
         exit;
     }
     require __DIR__ . '/../views/auth/register_school.php';
+    exit;
+}
+
+if ($page === 'forgot_password') {
+    if (Auth::check()) {
+        header("Location: " . baseUrl('index.php?page=dashboard'));
+        exit;
+    }
+    require __DIR__ . '/../views/auth/forgot_password.php';
+    exit;
+}
+
+if ($page === 'reset_password') {
+    if (Auth::check()) {
+        header("Location: " . baseUrl('index.php?page=dashboard'));
+        exit;
+    }
+    require __DIR__ . '/../views/auth/reset_password.php';
     exit;
 }
 

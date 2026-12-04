@@ -93,6 +93,20 @@ assertTest($regFake['success'] === false, "Blocage d'une inscription de directeu
 $suggestions = Auth::suggestUsernames(1, 'Fatou', 'DIOP', 'eleve');
 assertTest(count($suggestions) >= 3 && !in_array('fatou_diop', $suggestions, true), "Suggestion automatique d'identifiants uniques disponibles (" . implode(', ', $suggestions) . ")");
 
+// Test récupération de compte (Mot de passe oublié)
+$resetReq = Auth::requestPasswordReset(1, 'fatou.diop@mboolo.sn');
+assertTest($resetReq['success'] === true && !empty($resetReq['reset_token']), "Génération sécurisée d'un jeton de réinitialisation de mot de passe");
+$resetCheck = Auth::verifyResetToken($resetReq['reset_token']);
+assertTest($resetCheck !== null && $resetCheck['username'] === 'fatou_diop', "Validation du jeton de réinitialisation pour le compte ciblé");
+$resetDone = Auth::resetPasswordWithToken($resetReq['reset_token'], 'nouveaumdp2026', 'nouveaumdp2026');
+assertTest($resetDone['success'] === true, "Réinitialisation effective du mot de passe avec le jeton");
+$loginWithNewPass = Auth::attempt(1, 'fatou.diop@mboolo.sn', 'nouveaumdp2026', 'eleve');
+assertTest($loginWithNewPass['success'] === true, "Connexion réussie avec le nouveau mot de passe réinitialisé");
+assertTest(Auth::verifyResetToken($resetReq['reset_token']) === null, "Le jeton de réinitialisation est invalidé après utilisation unique");
+// Restauration du mot de passe de démonstration d'origine
+$restoreHash = password_hash('pass123', PASSWORD_BCRYPT);
+$pdo->prepare("UPDATE users SET password_hash = ? WHERE school_id = 1 AND email = 'fatou.diop@mboolo.sn'")->execute([$restoreHash]);
+
 // --- TEST 3 : ESPACE DIRECTEUR ---
 echo "\n3. ESPACE DIRECTEUR (Spécification 3) :\n";
 // Publication d'un communiqué
