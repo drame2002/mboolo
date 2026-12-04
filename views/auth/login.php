@@ -11,7 +11,7 @@ $pageTitle = "Connexion Sécurisée";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $pageTitle ?> — MBOOLO</title>
+    <title><?= $pageTitle ?> — SCOLINK</title>
     <script>
         (function() {
             var theme = localStorage.getItem('mboolo_theme');
@@ -72,8 +72,8 @@ $pageTitle = "Connexion Sécurisée";
             <button id="theme-toggle-btn" class="theme-toggle-btn" title="Changer de thème (Clair / Sombre)" style="position: absolute; top: 16px; right: 16px;">
                 <span class="theme-icon">🌙</span>
             </button>
-            <img src="<?= baseUrl('assets/img/logos/mboolo_logo.png') ?>" alt="Logo MBOOLO" class="auth-logo">
-            <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;">MBOOLO</h2>
+            <img src="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>" alt="Logo SCOLINK" class="auth-logo">
+            <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;">SCOLINK</h2>
             <p style="font-size: 13px; color: var(--text-muted);">Plateforme Intégrée de Gestion et Communication Scolaire</p>
         </div>
 
@@ -114,7 +114,7 @@ $pageTitle = "Connexion Sécurisée";
 
                 <div class="form-group">
                     <label class="form-label" for="identifier">Identifiant ou Adresse E-mail</label>
-                    <input type="text" name="identifier" id="identifier" class="form-control" placeholder="ex: fatou.diop@mboolo.sn ou nom_utilisateur" required>
+                    <input type="text" name="identifier" id="identifier" class="form-control" placeholder="ex: fatou.diop@ecole.sn ou nom_utilisateur" required>
                 </div>
 
                 <div class="form-group">
@@ -128,7 +128,7 @@ $pageTitle = "Connexion Sécurisée";
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px; margin-top: 8px;">
-                    Se Connecter à MBOOLO
+                    Se Connecter à SCOLINK
                 </button>
             </form>
 
@@ -140,7 +140,7 @@ $pageTitle = "Connexion Sécurisée";
             </div>
             <div style="text-align: center; margin-top: 14px;">
                 <a href="<?= baseUrl('index.php?page=home') ?>" style="font-size: 12px; color: var(--text-muted); text-decoration: none;">
-                    ← Retour à l'Accueil MBOOLO
+                    ← Retour à l'Accueil SCOLINK
                 </a>
             </div>
         </div>

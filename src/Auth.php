@@ -49,7 +49,7 @@ class Auth {
 
         if (!self::hasRole($roles)) {
             http_response_code(403);
-            die("<!DOCTYPE html><html><head><meta charset='utf-8'><title>Accès Refusé — MBOOLO</title><style>body{font-family:sans-serif;text-align:center;padding:50px;background:#f8fafc;color:#1e293b;}</style></head><body><h1>403 — Accès Non Autorisé</h1><p>Votre rôle actuel (" . htmlspecialchars(self::role()) . ") ne vous permet pas d'accéder à cette ressource sécurisée.</p><p><a href='index.php?page=dashboard'>Retourner à mon espace</a> | <a href='index.php?page=logout'>Se déconnecter</a></p></body></html>");
+            die("<!DOCTYPE html><html><head><meta charset='utf-8'><title>Accès Refusé — SCOLINK</title><style>body{font-family:sans-serif;text-align:center;padding:50px;background:#f8fafc;color:#1e293b;}</style></head><body><h1>403 — Accès Non Autorisé</h1><p>Votre rôle actuel (" . htmlspecialchars(self::role()) . ") ne vous permet pas d'accéder à cette ressource sécurisée.</p><p><a href='index.php?page=dashboard'>Retourner à mon espace</a> | <a href='index.php?page=logout'>Se déconnecter</a></p></body></html>");
         }
     }
 
@@ -159,7 +159,7 @@ class Auth {
         // Afin d'empêcher les accès non autorisés, un code d'habilitation ou d'autorisation établissement est exigé
         if (in_array($role, ['directeur', 'secretaire', 'surveillant'])) {
             $adminCode = trim($data['admin_access_code'] ?? '');
-            if ($adminCode !== 'MBOOLO-ADMIN-SECURE' && $adminCode !== 'ECOLE-2026') {
+            if (!in_array($adminCode, ['SCOLINK-ADMIN-SECURE', 'MBOOLO-ADMIN-SECURE', 'ECOLE-2026'], true)) {
                 return [
                     'success' => false, 
                     'message' => "Code d'habilitation administrative incorrect. Seul le personnel autorisé peut créer un compte {$role}."

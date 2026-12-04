@@ -14,7 +14,7 @@ $pageTitle = "Création de Compte";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $pageTitle ?> — MBOOLO</title>
+    <title><?= $pageTitle ?> — SCOLINK</title>
     <script>
         (function() {
             var theme = localStorage.getItem('mboolo_theme');
@@ -184,7 +184,7 @@ $pageTitle = "Création de Compte";
             <button id="theme-toggle-btn" class="theme-toggle-btn" title="Changer de thème (Clair / Sombre)" style="position: absolute; top: 16px; right: 16px;">
                 <span class="theme-icon">🌙</span>
             </button>
-            <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main);">Créer un Compte — MBOOLO</h2>
+            <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main);">Créer un Compte — SCOLINK</h2>
             <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Remplissez vos informations selon votre statut au sein de l'établissement</p>
         </div>
 
@@ -390,7 +390,7 @@ $pageTitle = "Création de Compte";
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px; margin-top: 10px;">
-                    Finaliser mon Inscription sur MBOOLO
+                    Finaliser mon Inscription sur SCOLINK
                 </button>
             </form>
 
@@ -402,7 +402,7 @@ $pageTitle = "Création de Compte";
             </div>
             <div style="text-align: center; margin-top: 14px;">
                 <a href="<?= baseUrl('index.php?page=home') ?>" style="font-size: 12px; color: var(--text-muted); text-decoration: none;">
-                    ← Retour à l'Accueil MBOOLO
+                    ← Retour à l'Accueil SCOLINK
                 </a>
             </div>
         </div>

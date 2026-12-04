@@ -6,14 +6,14 @@ require_once __DIR__ . '/../src/Auth.php';
 $role = Auth::role();
 $page = $_GET['page'] ?? 'dashboard';
 $currentSchool = Auth::school();
-$schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo_path']) : baseUrl('assets/img/logos/mboolo_logo.png');
+$schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo_path']) : baseUrl('assets/img/logos/scolink_logo.png');
 ?>
 
 <aside class="sidebar">
     <div class="sidebar-brand">
         <img src="<?= $schoolLogo ?>" alt="Logo" class="sidebar-logo">
         <div class="brand-text">
-            <h1>MBOOLO</h1>
+            <h1>SCOLINK</h1>
             <span><?= strtoupper(e($role)) ?></span>
         </div>
         <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" title="Masquer le menu" aria-label="Masquer le menu">&times;</button>

@@ -12,7 +12,7 @@ $pageTitle = "Nouveau mot de passe";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $pageTitle ?> — MBOOLO</title>
+    <title><?= $pageTitle ?> — SCOLINK</title>
     <script>
         (function() {
             var theme = localStorage.getItem('mboolo_theme');
@@ -71,7 +71,7 @@ $pageTitle = "Nouveau mot de passe";
             <button id="theme-toggle-btn" class="theme-toggle-btn" title="Changer de thème (Clair / Sombre)" style="position: absolute; top: 16px; right: 16px;">
                 <span class="theme-icon">🌙</span>
             </button>
-            <img src="<?= baseUrl('assets/img/logos/mboolo_logo.png') ?>" alt="Logo MBOOLO" class="auth-logo">
+            <img src="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>" alt="Logo SCOLINK" class="auth-logo">
             <h2 style="font-size: 20px; font-weight: 800; color: var(--text-main);">Réinitialiser le Mot de Passe</h2>
             <p style="font-size: 13px; color: var(--text-muted);">Choisissez un nouveau mot de passe sécurisé pour votre compte</p>
         </div>

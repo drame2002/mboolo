@@ -4,7 +4,7 @@ require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../src/Auth.php';
 
 $currentSchool = Auth::school();
-$schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo_path']) : baseUrl('assets/img/logos/mboolo_logo.png');
+$schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo_path']) : baseUrl('assets/img/logos/scolink_logo.png');
 ?>
 
 <?php if (Auth::check()): ?>
@@ -15,9 +15,9 @@ $schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo
             <div class="footer-content-grid">
                 <!-- Colonne 1 : Établissement Scolaire -->
                 <div class="footer-school-brand">
-                    <img src="<?= $schoolLogo ?>" alt="Logo <?= e($currentSchool['name'] ?? 'MBOOLO') ?>" class="footer-school-logo">
+                    <img src="<?= $schoolLogo ?>" alt="Logo <?= e($currentSchool['name'] ?? 'SCOLINK') ?>" class="footer-school-logo">
                     <div>
-                        <div class="footer-school-name"><?= e($currentSchool['name'] ?? 'MBOOLO Éducation') ?></div>
+                        <div class="footer-school-name"><?= e($currentSchool['name'] ?? 'SCOLINK Éducation') ?></div>
                         <?php if (!empty($currentSchool['slogan'])): ?>
                             <div class="footer-school-slogan">« <?= e($currentSchool['slogan']) ?> »</div>
                         <?php endif; ?>
@@ -42,7 +42,7 @@ $schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo
                         </div>
                         <div>
                             <span>✉️</span>
-                            <span>Courriel : <?= e($currentSchool['email'] ?? 'contact@mboolo.sn') ?></span>
+                            <span>Courriel : <?= e($currentSchool['email'] ?? 'contact@scolink.sn') ?></span>
                         </div>
                         <?php if (!empty($currentSchool['website'])): ?>
                             <div>
@@ -53,9 +53,9 @@ $schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo
                     </div>
                 </div>
 
-                <!-- Colonne 3 : Sécurité & Garanties MBOOLO -->
+                <!-- Colonne 3 : Sécurité & Garanties SCOLINK -->
                 <div>
-                    <div class="footer-section-title">Plateforme SaaS MBOOLO</div>
+                    <div class="footer-section-title">Plateforme SaaS SCOLINK</div>
                     <p style="font-size: 12.5px; color: var(--footer-muted); line-height: 1.6; margin-bottom: 12px;">
                         Gestion intégrée et communication en temps réel pour l'Élémentaire, le Collège et le Lycée.
                     </p>
@@ -76,7 +76,7 @@ $schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo
             <!-- Barre inférieure Copyright & Mentions -->
             <div class="footer-bottom-bar">
                 <div>
-                    <span class="footer-brand-tag">MBOOLO</span> &copy; <?= date('Y') ?> — Système Intégré de Gestion Scolaire Multi-Établissements. Tous droits réservés.
+                    <span class="footer-brand-tag">SCOLINK</span> &copy; <?= date('Y') ?> — Système Intégré de Gestion Scolaire Multi-Établissements. Tous droits réservés.
                 </div>
                 <div>
                     <span>Direction &bullet; Professeurs &bullet; Surveillants &bullet; Secrétaires &bullet; Parents &bullet; Élèves</span>

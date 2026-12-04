@@ -92,7 +92,7 @@ require_once __DIR__ . '/../../templates/header.php';
 <div id="modal-pay-online" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:2000; align-items:center; justify-content:center; padding:16px;">
     <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); width:100%; max-width:520px; padding:26px; box-shadow:var(--shadow-lg);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-            <h3 style="font-size:18px; font-weight:800; color:var(--text-main);">🔒 Règlement Sécurisé MBOOLO Pay</h3>
+            <h3 style="font-size:18px; font-weight:800; color:var(--text-main);">🔒 Règlement Sécurisé SCOLINK Pay</h3>
             <button onclick="closeModal('modal-pay-online')" style="background:none; border:none; font-size:22px; cursor:pointer; color:var(--text-muted);">&times;</button>
         </div>
 

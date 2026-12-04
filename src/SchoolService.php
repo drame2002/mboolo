@@ -100,7 +100,7 @@ class SchoolService {
             return ['success' => false, 'message' => "L'inscription d'un nouvel établissement est strictement réservée au Directeur."];
         }
         $adminCode = trim($data['admin_access_code'] ?? '');
-        if ($adminCode !== 'MBOOLO-ADMIN-SECURE' && $adminCode !== 'ECOLE-2026') {
+        if (!in_array($adminCode, ['SCOLINK-ADMIN-SECURE', 'MBOOLO-ADMIN-SECURE', 'ECOLE-2026'], true)) {
             return ['success' => false, 'message' => "Code d'habilitation Directeur incorrect. Seul un Directeur habilité peut créer un établissement."];
         }
         if (empty($data['is_director_confirmed'])) {

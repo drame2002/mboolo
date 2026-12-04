@@ -13,7 +13,7 @@ $pageTitle = "Mot de passe oublié";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $pageTitle ?> — MBOOLO</title>
+    <title><?= $pageTitle ?> — SCOLINK</title>
     <script>
         (function() {
             var theme = localStorage.getItem('mboolo_theme');
@@ -86,7 +86,7 @@ $pageTitle = "Mot de passe oublié";
             <button id="theme-toggle-btn" class="theme-toggle-btn" title="Changer de thème (Clair / Sombre)" style="position: absolute; top: 16px; right: 16px;">
                 <span class="theme-icon">🌙</span>
             </button>
-            <img src="<?= baseUrl('assets/img/logos/mboolo_logo.png') ?>" alt="Logo MBOOLO" class="auth-logo">
+            <img src="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>" alt="Logo SCOLINK" class="auth-logo">
             <h2 style="font-size: 20px; font-weight: 800; color: var(--text-main);">Récupération de Compte</h2>
             <p style="font-size: 13px; color: var(--text-muted);">Mot de passe oublié ? Recevez un lien de réinitialisation sécurisé</p>
         </div>
@@ -127,7 +127,7 @@ $pageTitle = "Mot de passe oublié";
 
                 <div class="form-group">
                     <label class="form-label" for="identifier">Votre Identifiant ou Adresse E-mail *</label>
-                    <input type="text" name="identifier" id="identifier" class="form-control" required placeholder="ex: fatou.diop@mboolo.sn ou nom_utilisateur">
+                    <input type="text" name="identifier" id="identifier" class="form-control" required placeholder="ex: fatou.diop@ecole.sn ou nom_utilisateur">
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 14.5px; margin-top: 6px;">

@@ -254,7 +254,7 @@ assertTest(!empty($recentAudit), "Traçabilité des opérations sensibles dans l
 
 // Test génération de sauvegarde SQL
 $backupSql = BackupService::generateSqlBackup(1);
-assertTest(strlen($backupSql) > 1000 && strpos($backupSql, 'MBOOLO SAAS') !== false, "Génération réussie d'une sauvegarde SQL complète de l'établissement");
+assertTest(strlen($backupSql) > 1000 && strpos($backupSql, 'SCOLINK SAAS') !== false, "Génération réussie d'une sauvegarde SQL complète de l'établissement");
 
 // Test paiement en ligne confirmé par prestataire (nettoyage préalable pour idempotence du test)
 $pdo = getDbConnection();

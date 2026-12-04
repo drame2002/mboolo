@@ -10,7 +10,7 @@ $schoolId = Auth::schoolId();
 $school = SchoolService::getSchoolById($schoolId);
 $pageTitle = "Personnalisation & Identité de l'Établissement";
 
-$schoolLogo = !empty($school['logo_path']) ? baseUrl($school['logo_path']) : baseUrl('assets/img/logos/mboolo_logo.png');
+$schoolLogo = !empty($school['logo_path']) ? baseUrl($school['logo_path']) : baseUrl('assets/img/logos/scolink_logo.png');
 
 require_once __DIR__ . '/../../templates/header.php';
 ?>

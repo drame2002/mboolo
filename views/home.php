@@ -5,7 +5,7 @@ require_once __DIR__ . '/../src/Auth.php';
 
 $isLoggedIn = Auth::check();
 $currentUser = Auth::user();
-$pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
+$pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -28,7 +28,7 @@ $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= baseUrl('assets/css/style.css') ?>">
-    <link rel="icon" type="image/png" href="<?= baseUrl('assets/img/logos/mboolo_logo.png') ?>">
+    <link rel="icon" type="image/png" href="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>">
 
     <style>
         /* Styles spécifiques à la page d'accueil */
@@ -436,9 +436,9 @@ $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
     <!-- Barre de Navigation de l'Accueil -->
     <header class="home-navbar">
         <a href="<?= baseUrl('index.php?page=home') ?>" class="home-brand">
-            <img src="<?= baseUrl('assets/img/logos/mboolo_logo.png') ?>" alt="Logo MBOOLO" class="home-brand-logo">
+            <img src="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>" alt="Logo SCOLINK" class="home-brand-logo">
             <div class="home-brand-text">
-                <h1>MBOOLO</h1>
+                <h1>SCOLINK</h1>
                 <span>Plateforme Scolaire Intégrée</span>
             </div>
         </a>
@@ -471,7 +471,7 @@ $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
                 <span>✨</span> Écosystème Éducatif & Gestion Centralisée Multi-Écoles
             </div>
             <h2 class="hero-title">
-                Bienvenue sur <span>MBOOLO</span>
+                Bienvenue sur <span>SCOLINK</span>
             </h2>
             <p class="hero-subtitle">
                 La plateforme numérique dédiée à l'ensemble des établissements scolaires. Elle réunit directeurs, professeurs, élèves, parents et secrétaires pour simplifier la communication et centraliser la gestion pédagogique, administrative et financière.
@@ -520,7 +520,7 @@ $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
                             </div>
                             <h4 class="choice-title">Créer un Compte</h4>
                             <p class="choice-desc">
-                                Nouveau sur MBOOLO ? Inscrivez-vous en renseignant votre rôle (directeur, surveillant, professeur, secrétaire, élève avec cycle/série, ou parent).
+                                Nouveau sur SCOLINK ? Inscrivez-vous en renseignant votre rôle (directeur, surveillant, professeur, secrétaire, élève avec cycle/série, ou parent).
                             </p>
                         </div>
                         <div class="choice-btn btn-choice-register">
@@ -628,9 +628,9 @@ $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
         <div class="footer-content-grid">
             <!-- Colonne 1 : Plateforme & Marque -->
             <div class="footer-school-brand">
-                <img src="<?= baseUrl('assets/img/logos/mboolo_logo.png') ?>" alt="Logo MBOOLO" class="footer-school-logo">
+                <img src="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>" alt="Logo SCOLINK" class="footer-school-logo">
                 <div>
-                    <div class="footer-school-name">MBOOLO — Plateforme Scolaire Intégrée</div>
+                    <div class="footer-school-name">SCOLINK — Plateforme Scolaire Intégrée</div>
                     <div class="footer-school-slogan">« L'Excellence et la Proximité au Service de l'Éducation »</div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px;">
                         <span class="badge badge-success" style="font-size: 11px;">Plateforme Nationale SaaS</span>
@@ -653,7 +653,7 @@ $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
                     </div>
                     <div>
                         <span>✉️</span>
-                        <span>Assistance : contact@mboolo.sn</span>
+                        <span>Assistance : contact@scolink.sn</span>
                     </div>
                 </div>
             </div>
@@ -681,7 +681,7 @@ $pageTitle = "Bienvenue sur MBOOLO — Plateforme Scolaire Intégrée";
         <!-- Barre inférieure Copyright -->
         <div class="footer-bottom-bar">
             <div>
-                <span class="footer-brand-tag">MBOOLO</span> &copy; <?= date('Y') ?> — Système Global de Gestion Scolaire Multi-Tenant. Tous droits réservés.
+                <span class="footer-brand-tag">SCOLINK</span> &copy; <?= date('Y') ?> — Système Global de Gestion Scolaire Multi-Tenant. Tous droits réservés.
             </div>
             <div>
                 <span>Direction &bullet; Professeurs &bullet; Surveillants &bullet; Secrétaires &bullet; Parents &bullet; Élèves</span>

@@ -14,7 +14,7 @@ if ($currentUser && !$currentSchool) {
 }
 
 $pageTitle = $pageTitle ?? 'Plateforme Scolaire Intégrée';
-$schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo_path']) : baseUrl('assets/img/logos/mboolo_logo.png');
+$schoolLogo = !empty($currentSchool['logo_path']) ? baseUrl($currentSchool['logo_path']) : baseUrl('assets/img/logos/scolink_logo.png');
 
 // Pré-détection du thème (depuis cookie si présent)
 $savedTheme = $_COOKIE['mboolo_theme'] ?? 'light';
@@ -24,7 +24,7 @@ $savedTheme = $_COOKIE['mboolo_theme'] ?? 'light';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= e($pageTitle) ?> — MBOOLO</title>
+    <title><?= e($pageTitle) ?> — SCOLINK</title>
     
     <!-- Script d'application instantanée du thème et de l'état de la barre latérale pour éviter tout scintillement -->
     <script>
@@ -69,9 +69,9 @@ $savedTheme = $_COOKIE['mboolo_theme'] ?? 'light';
                 
                 <!-- Logo et Nom de l'établissement en haut des pages (Spécification 8) -->
                 <div class="school-badge">
-                    <img src="<?= $schoolLogo ?>" alt="Logo <?= e($currentSchool['name'] ?? 'MBOOLO') ?>">
+                    <img src="<?= $schoolLogo ?>" alt="Logo <?= e($currentSchool['name'] ?? 'SCOLINK') ?>">
                     <div class="school-badge-info">
-                        <h4><?= e($currentSchool['name'] ?? 'MBOOLO Éducation') ?></h4>
+                        <h4><?= e($currentSchool['name'] ?? 'SCOLINK Éducation') ?></h4>
                     </div>
                 </div>
             </div>
