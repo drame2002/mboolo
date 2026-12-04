@@ -328,7 +328,7 @@ $pageTitle = "Inscrire un Nouvel Établissement (Directeur)";
                             <div id="username-suggestions-wrap" class="username-suggestions-wrap">
                                 <div class="username-suggestions-label">
                                     <span>💡 Identifiants proposés :</span>
-                                    <button type="button" onclick="fetchDirectorUsernameSuggestions()" style="background: none; border: none; color: var(--primary-light); font-size: 11px; font-weight: 700; cursor: pointer;">↻ Actualiser</button>
+                                    <button type="button" onclick="fetchDirectorUsernameSuggestions(true)" style="background: none; border: none; color: var(--primary-light); font-size: 11px; font-weight: 700; cursor: pointer;">↻ Actualiser</button>
                                 </div>
                                 <div id="username-suggestions-list" class="username-suggestions-list"></div>
                             </div>
@@ -547,7 +547,7 @@ function scheduleDirectorSuggestions() {
     dirSuggestTimer = setTimeout(fetchDirectorUsernameSuggestions, 250);
 }
 
-function fetchDirectorUsernameSuggestions() {
+function fetchDirectorUsernameSuggestions(isRefresh = false) {
     const firstName = document.getElementById('first_name').value.trim();
     const lastName = document.getElementById('last_name').value.trim();
     const wrap = document.getElementById('username-suggestions-wrap');
@@ -563,7 +563,9 @@ function fetchDirectorUsernameSuggestions() {
         + '&school_id=0'
         + '&first_name=' + encodeURIComponent(firstName)
         + '&last_name=' + encodeURIComponent(lastName)
-        + '&role=directeur';
+        + '&role=directeur'
+        + (isRefresh ? '&refresh=1' : '')
+        + '&_=' + Date.now();
 
     fetch(url)
         .then(r => r.json())

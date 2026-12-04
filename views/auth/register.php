@@ -353,7 +353,7 @@ $pageTitle = "Création de Compte";
                         <div id="username-suggestions-wrap" class="username-suggestions-wrap">
                             <div class="username-suggestions-label">
                                 <span>💡 Identifiants disponibles proposés :</span>
-                                <button type="button" onclick="fetchUsernameSuggestions()" style="background: none; border: none; color: var(--primary-light); font-size: 11px; font-weight: 700; cursor: pointer;">↻ Actualiser</button>
+                                <button type="button" onclick="fetchUsernameSuggestions(true)" style="background: none; border: none; color: var(--primary-light); font-size: 11px; font-weight: 700; cursor: pointer;">↻ Actualiser</button>
                             </div>
                             <div id="username-suggestions-list" class="username-suggestions-list"></div>
                         </div>
@@ -532,7 +532,7 @@ function scheduleUsernameSuggestions() {
     suggestTimer = setTimeout(fetchUsernameSuggestions, 250);
 }
 
-function fetchUsernameSuggestions() {
+function fetchUsernameSuggestions(isRefresh = false) {
     const firstName = document.getElementById('first_name').value.trim();
     const lastName = document.getElementById('last_name').value.trim();
     const schoolId = document.getElementById('school_id').value || 0;
@@ -550,7 +550,9 @@ function fetchUsernameSuggestions() {
         + '&school_id=' + encodeURIComponent(schoolId)
         + '&first_name=' + encodeURIComponent(firstName)
         + '&last_name=' + encodeURIComponent(lastName)
-        + '&role=' + encodeURIComponent(role);
+        + '&role=' + encodeURIComponent(role)
+        + (isRefresh ? '&refresh=1' : '')
+        + '&_=' + Date.now();
 
     fetch(url)
         .then(r => r.json())

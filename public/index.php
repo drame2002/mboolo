@@ -20,13 +20,15 @@ $page = $_GET['page'] ?? 'home';
 // Endpoint JSON en lecture seule : suggestion d'identifiants disponibles
 if ($action === 'suggest_username') {
     header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, no-cache, must-revalidate');
     $schoolId = (int)($_GET['school_id'] ?? 0);
     $firstName = trim($_GET['first_name'] ?? '');
     $lastName = trim($_GET['last_name'] ?? '');
     $role = trim($_GET['role'] ?? '');
+    $refresh = !empty($_GET['refresh']);
     echo json_encode([
         'success'     => true,
-        'suggestions' => Auth::suggestUsernames($schoolId, $firstName, $lastName, $role)
+        'suggestions' => Auth::suggestUsernames($schoolId, $firstName, $lastName, $role, $refresh)
     ]);
     exit;
 }

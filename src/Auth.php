@@ -287,7 +287,7 @@ class Auth {
     /**
      * Propose jusqu'à 4 identifiants de connexion uniques et valides à partir du prénom et nom
      */
-    public static function suggestUsernames(int $schoolId, string $firstName, string $lastName, string $role = ''): array {
+    public static function suggestUsernames(int $schoolId, string $firstName, string $lastName, string $role = '', bool $refresh = false): array {
         $normalize = static function (string $str): string {
             $ascii = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', trim($str));
             if ($ascii === false) {
@@ -313,22 +313,38 @@ class Auth {
 
         $candidates = [];
         if ($f !== '' && $l !== '') {
-            $candidates[] = substr($f, 0, 14) . '.' . substr($l, 0, 14);
-            $candidates[] = substr($f, 0, 1) . '.' . substr($l, 0, 18);
-            $candidates[] = substr($f, 0, 12) . '_' . substr($l, 0, 12);
-            if ($rp !== '') {
-                $candidates[] = $rp . '.' . substr($l, 0, 18);
+            if (!$refresh) {
+                $candidates[] = substr($f, 0, 14) . '.' . substr($l, 0, 14);
+                $candidates[] = substr($f, 0, 1) . '.' . substr($l, 0, 18);
+                $candidates[] = substr($f, 0, 12) . '_' . substr($l, 0, 12);
+                if ($rp !== '') {
+                    $candidates[] = $rp . '.' . substr($l, 0, 18);
+                }
+                $candidates[] = substr($f, 0, 10) . substr($l, 0, 10) . date('y');
             }
-            $candidates[] = substr($f, 0, 10) . substr($l, 0, 10) . date('y');
-            $candidates[] = substr($f, 0, 1) . substr($l, 0, 14) . mt_rand(10, 99);
-            $candidates[] = substr($f, 0, 12) . '.' . substr($l, 0, 12) . mt_rand(10, 99);
+
+            // Variantes alternatives et numérotées (utilisées aussi lors d'une actualisation)
+            $r1 = mt_rand(10, 99);
+            $r2 = mt_rand(10, 99);
+            $r3 = mt_rand(100, 999);
+            $candidates[] = substr($l, 0, 12) . '.' . substr($f, 0, 12);
+            $candidates[] = substr($f, 0, 1) . '_' . substr($l, 0, 16) . $r1;
+            $candidates[] = substr($f, 0, 12) . '.' . substr($l, 0, 12) . $r2;
+            $candidates[] = substr($f, 0, 10) . substr($l, 0, 1) . $r3;
+            if ($rp !== '') {
+                $candidates[] = $rp . '_' . substr($f, 0, 10) . $r1;
+            }
+            $candidates[] = substr($f, 0, 8) . '_' . substr($l, 0, 8) . date('y');
         } else {
             $base = $f !== '' ? $f : $l;
             $base = substr($base, 0, 18);
-            $candidates[] = $base . '.' . date('Y');
+            if (!$refresh) {
+                $candidates[] = $base . '.' . date('Y');
+            }
             $candidates[] = $base . '_' . mt_rand(100, 999);
-            $candidates[] = ($rp !== '' ? $rp . '_' : 'mbl_') . $base;
-            $candidates[] = $base . mt_rand(10, 99) . mt_rand(10, 99);
+            $candidates[] = ($rp !== '' ? $rp . '_' : 'mbl_') . $base . mt_rand(10, 99);
+            $candidates[] = $base . '.' . mt_rand(10, 99);
+            $candidates[] = $base . mt_rand(1000, 9999);
         }
 
         // Ne garder que les identifiants conformes (4 à 30 caractères) et uniques dans la liste
@@ -354,7 +370,7 @@ class Auth {
             // Compléter si besoin avec des variantes numérotées disponibles
             $attempts = 0;
             $seedBase = ($f !== '' && $l !== '') ? substr($f, 0, 10) . '.' . substr($l, 0, 10) : substr($f ?: $l, 0, 14);
-            while (count($valid) < 3 && $attempts < 6) {
+            while (count($valid) < 4 && $attempts < 8) {
                 $attempts++;
                 $extra = $seedBase . mt_rand(100, 999);
                 if (preg_match('/^[a-zA-Z0-9._-]{4,30}$/', $extra) && !in_array($extra, $valid, true)) {
@@ -365,6 +381,10 @@ class Auth {
                     }
                 }
             }
+        }
+
+        if ($refresh && count($valid) > 4) {
+            shuffle($valid);
         }
 
         return array_slice($valid, 0, 4);
