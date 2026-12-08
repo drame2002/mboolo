@@ -8,7 +8,7 @@ $pageTitle = "Inscrire un Nouvel Établissement (Directeur)";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $pageTitle ?> — SCOLINK</title>
+    <title><?= $pageTitle ?> — SCOOLINK</title>
     <script>
         (function() {
             var theme = localStorage.getItem('mboolo_theme');
@@ -170,7 +170,7 @@ $pageTitle = "Inscrire un Nouvel Établissement (Directeur)";
             <button id="theme-toggle-btn" class="theme-toggle-btn" title="Changer de thème (Clair / Sombre)" style="position: absolute; top: 16px; right: 16px;">
                 <span class="theme-icon">🌙</span>
             </button>
-            <img src="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>" alt="Logo SCOLINK" style="width: 60px; height: 60px; object-fit: contain; border-radius: 10px; margin-bottom: 10px;">
+            <img src="<?= baseUrl('assets/img/logos/scoolink_logo.png') ?>" alt="Logo SCOOLINK" style="width: 60px; height: 60px; object-fit: contain; border-radius: 10px; margin-bottom: 10px;">
             <div>
                 <span class="badge badge-warning" style="font-size: 11px; margin-bottom: 8px;">👔 RÉSERVÉ EXCLUSIVEMENT AU DIRECTEUR</span>
             </div>

@@ -5,7 +5,7 @@ require_once __DIR__ . '/../src/Auth.php';
 
 $isLoggedIn = Auth::check();
 $currentUser = Auth::user();
-$pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
+$pageTitle = "Bienvenue sur SCOOLINK — Plateforme Scolaire Intégrée";
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -28,7 +28,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= baseUrl('assets/css/style.css') ?>">
-    <link rel="icon" type="image/png" href="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>">
+    <link rel="icon" type="image/png" href="<?= baseUrl('assets/img/logos/scoolink_logo.png') ?>">
 
     <style>
         /* Styles spécifiques à la page d'accueil */
@@ -768,9 +768,9 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
     <!-- Barre de Navigation de l'Accueil -->
     <header class="home-navbar">
         <a href="<?= baseUrl('index.php?page=home') ?>" class="home-brand">
-            <img src="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>" alt="Logo SCOLINK" class="home-brand-logo">
+            <img src="<?= baseUrl('assets/img/logos/scoolink_logo.png') ?>" alt="Logo SCOOLINK" class="home-brand-logo">
             <div class="home-brand-text">
-                <h1>SCOLINK</h1>
+                <h1>SCOOLINK</h1>
                 <span>Plateforme Scolaire Intégrée</span>
             </div>
         </a>
@@ -855,7 +855,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
                 <span>✨</span> Écosystème Éducatif & Gestion Centralisée Multi-Écoles
             </div>
             <h2 class="hero-title">
-                Bienvenue sur <span>SCOLINK</span>
+                Bienvenue sur <span>SCOOLINK</span>
             </h2>
             <p class="hero-subtitle">
                 La plateforme numérique dédiée à l'ensemble des établissements scolaires. Elle réunit directeurs, professeurs, élèves, parents et secrétaires pour simplifier la communication et centraliser la gestion pédagogique, administrative et financière.
@@ -904,7 +904,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
                             </div>
                             <h4 class="choice-title">Créer un Compte</h4>
                             <p class="choice-desc">
-                                Nouveau sur SCOLINK ? Inscrivez-vous en renseignant votre rôle (directeur, surveillant, professeur, secrétaire, élève avec cycle/série, ou parent).
+                                Nouveau sur SCOOLINK ? Inscrivez-vous en renseignant votre rôle (directeur, surveillant, professeur, secrétaire, élève avec cycle/série, ou parent).
                             </p>
                         </div>
                         <div class="choice-btn btn-choice-register">
@@ -1034,7 +1034,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
             <span class="section-tag">Visite Guidée de la Plateforme</span>
             <h3 class="section-title">Ce que Chaque Utilisateur Retrouve dans son Espace</h3>
             <p class="section-subtitle">
-                Sélectionnez un profil ci-dessous pour découvrir les outils, menus et tableaux de bord disponibles une fois connecté sur SCOLINK.
+                Sélectionnez un profil ci-dessous pour découvrir les outils, menus et tableaux de bord disponibles une fois connecté sur SCOOLINK.
             </p>
         </div>
 
@@ -1201,7 +1201,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
                     </div>
                 </a>
 
-                <a href="https://wa.me/221782917692?text=Bonjour%20SCOLINK%2C%20j%27ai%20besoin%20d%27aide." target="_blank" class="support-channel-card">
+                <a href="https://wa.me/221782917692?text=Bonjour%20SCOOLINK%2C%20j%27ai%20besoin%20d%27aide." target="_blank" class="support-channel-card">
                     <div class="support-channel-icon" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">💬</div>
                     <div>
                         <div style="font-size: 14.5px; font-weight: 800;">Support Direct WhatsApp</div>
@@ -1210,11 +1210,11 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
                     </div>
                 </a>
 
-                <a href="mailto:contact@scolink.sn?subject=Assistance%20SCOLINK" class="support-channel-card">
+                <a href="mailto:contact@scoolink.sn?subject=Assistance%20SCOOLINK" class="support-channel-card">
                     <div class="support-channel-icon" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b;">✉️</div>
                     <div>
                         <div style="font-size: 14.5px; font-weight: 800;">Courriel Officiel</div>
-                        <div style="font-size: 13px; color: #f59e0b; font-weight: 700;">contact@scolink.sn</div>
+                        <div style="font-size: 13px; color: #f59e0b; font-weight: 700;">contact@scoolink.sn</div>
                         <div style="font-size: 12px; color: var(--text-muted);">Demande d'habilitation ou support technique</div>
                     </div>
                 </a>
@@ -1275,9 +1275,9 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
         <div class="footer-content-grid">
             <!-- Colonne 1 : Plateforme & Marque -->
             <div class="footer-school-brand">
-                <img src="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>" alt="Logo SCOLINK" class="footer-school-logo">
+                <img src="<?= baseUrl('assets/img/logos/scoolink_logo.png') ?>" alt="Logo SCOOLINK" class="footer-school-logo">
                 <div>
-                    <div class="footer-school-name">SCOLINK — Plateforme Scolaire Intégrée</div>
+                    <div class="footer-school-name">SCOOLINK — Plateforme Scolaire Intégrée</div>
                     <div class="footer-school-slogan">« L'Excellence et la Proximité au Service de l'Éducation »</div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px;">
                         <span class="badge badge-success" style="font-size: 11px;">Plateforme Nationale SaaS</span>
@@ -1300,7 +1300,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
                     </div>
                     <div>
                         <span>✉️</span>
-                        <span>Assistance : contact@scolink.sn</span>
+                        <span>Assistance : contact@scoolink.sn</span>
                     </div>
                 </div>
             </div>
@@ -1328,7 +1328,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
         <!-- Barre inférieure Copyright -->
         <div class="footer-bottom-bar">
             <div>
-                <span class="footer-brand-tag">SCOLINK</span> &copy; <?= date('Y') ?> — Système Global de Gestion Scolaire Multi-Tenant. Tous droits réservés.
+                <span class="footer-brand-tag">SCOOLINK</span> &copy; <?= date('Y') ?> — Système Global de Gestion Scolaire Multi-Tenant. Tous droits réservés.
             </div>
             <div>
                 <span>Direction &bullet; Professeurs &bullet; Surveillants &bullet; Secrétaires &bullet; Parents &bullet; Élèves</span>

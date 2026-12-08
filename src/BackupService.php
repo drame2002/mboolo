@@ -15,7 +15,7 @@ class BackupService {
         $dbConfig = getDbConfig();
         
         $backup = "-- =====================================================================\n";
-        $backup .= "-- SCOLINK SAAS — Sauvegarde Automatique de Base de Données\n";
+        $backup .= "-- SCOOLINK SAAS — Sauvegarde Automatique de Base de Données\n";
         $backup .= "-- Date: " . date('Y-m-d H:i:s') . "\n";
         if ($schoolId) {
             $backup .= "-- Établissement ID: {$schoolId}\n";
@@ -62,7 +62,7 @@ class BackupService {
         }
 
         $backup .= "SET FOREIGN_KEY_CHECKS = 1;\n";
-        $backup .= "-- FIN DE LA SAUVEGARDE SCOLINK --\n";
+        $backup .= "-- FIN DE LA SAUVEGARDE SCOOLINK --\n";
 
         return $backup;
     }

@@ -26,7 +26,7 @@ if (!$bulletin) {
 }
 
 $pageTitle = "Bulletin Scolaire Officiel — " . e($semester);
-$schoolLogo = !empty($bulletin['school_logo']) ? baseUrl($bulletin['school_logo']) : baseUrl('assets/img/logos/scolink_logo.png');
+$schoolLogo = !empty($bulletin['school_logo']) ? baseUrl($bulletin['school_logo']) : baseUrl('assets/img/logos/scoolink_logo.png');
 
 require_once __DIR__ . '/../../templates/header.php';
 ?>

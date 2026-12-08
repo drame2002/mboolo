@@ -1,6 +1,6 @@
 <?php
 /**
- * Service d'Envoi d'E-mails via SMTP / TLS — SCOLINK
+ * Service d'Envoi d'E-mails via SMTP / TLS — SCOOLINK
  */
 require_once __DIR__ . '/../config/mail.php';
 
@@ -66,7 +66,7 @@ class MailerService {
                 throw new Exception("Réponse SMTP initiale invalide : " . trim($greeting));
             }
 
-            $ehlo = $sendCmd('EHLO ' . ($_SERVER['HTTP_HOST'] ?? 'scolink.sn'), [250]);
+            $ehlo = $sendCmd('EHLO ' . ($_SERVER['HTTP_HOST'] ?? 'scoolink.sn'), [250]);
             if (!$ehlo['ok']) {
                 throw new Exception("EHLO refusé : " . $ehlo['resp']);
             }
@@ -79,7 +79,7 @@ class MailerService {
                 if (!@stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
                     throw new Exception("Échec de l'activation TLS.");
                 }
-                $ehlo2 = $sendCmd('EHLO ' . ($_SERVER['HTTP_HOST'] ?? 'scolink.sn'), [250]);
+                $ehlo2 = $sendCmd('EHLO ' . ($_SERVER['HTTP_HOST'] ?? 'scoolink.sn'), [250]);
                 if (!$ehlo2['ok']) {
                     throw new Exception("EHLO post-TLS refusé : " . $ehlo2['resp']);
                 }
@@ -145,7 +145,7 @@ class MailerService {
     }
 
     /**
-     * Notifie l'administrateur SCOLINK d'une nouvelle demande d'assistance
+     * Notifie l'administrateur SCOOLINK d'une nouvelle demande d'assistance
      */
     public static function sendSupportNotification(array $ticket): array {
         $cfg = getMailConfig();
@@ -153,7 +153,7 @@ class MailerService {
 
         $html = "
             <div style='font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px;'>
-                <h2 style='color:#1e3a8a;margin-top:0;'>📩 Nouvelle demande d'assistance SCOLINK</h2>
+                <h2 style='color:#1e3a8a;margin-top:0;'>📩 Nouvelle demande d'assistance SCOOLINK</h2>
                 <p><strong>Nom :</strong> " . htmlspecialchars($ticket['name']) . "</p>
                 <p><strong>Contact (Tél/Email) :</strong> " . htmlspecialchars($ticket['contact']) . "</p>
                 <p><strong>Profil :</strong> " . htmlspecialchars($ticket['role']) . "</p>
@@ -165,7 +165,7 @@ class MailerService {
 
         return self::send(
             $cfg['admin_email'],
-            "[SCOLINK Support] " . $ticket['subject'],
+            "[SCOOLINK Support] " . $ticket['subject'],
             $html,
             $replyTo
         );
@@ -177,7 +177,7 @@ class MailerService {
     public static function sendPasswordResetEmail(string $toEmail, string $firstName, string $schoolName, string $resetUrl): array {
         $html = "
             <div style='font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px;'>
-                <h2 style='color:#1e3a8a;margin-top:0;'>🔑 Réinitialisation de mot de passe — SCOLINK</h2>
+                <h2 style='color:#1e3a8a;margin-top:0;'>🔑 Réinitialisation de mot de passe — SCOOLINK</h2>
                 <p>Bonjour <strong>" . htmlspecialchars($firstName) . "</strong>,</p>
                 <p>Vous avez demandé à réinitialiser votre mot de passe pour votre compte sur <strong>" . htmlspecialchars($schoolName) . "</strong>.</p>
                 <p style='margin:24px 0;'>
@@ -189,6 +189,6 @@ class MailerService {
             </div>
         ";
 
-        return self::send($toEmail, "Réinitialisation de votre mot de passe SCOLINK", $html);
+        return self::send($toEmail, "Réinitialisation de votre mot de passe SCOOLINK", $html);
     }
 }

@@ -13,7 +13,7 @@ $pageTitle = "Mot de passe oublié";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $pageTitle ?> — SCOLINK</title>
+    <title><?= $pageTitle ?> — SCOOLINK</title>
     <script>
         (function() {
             var theme = localStorage.getItem('mboolo_theme');
@@ -86,7 +86,7 @@ $pageTitle = "Mot de passe oublié";
             <button id="theme-toggle-btn" class="theme-toggle-btn" title="Changer de thème (Clair / Sombre)" style="position: absolute; top: 16px; right: 16px;">
                 <span class="theme-icon">🌙</span>
             </button>
-            <img src="<?= baseUrl('assets/img/logos/scolink_logo.png') ?>" alt="Logo SCOLINK" class="auth-logo">
+            <img src="<?= baseUrl('assets/img/logos/scoolink_logo.png') ?>" alt="Logo SCOOLINK" class="auth-logo">
             <h2 style="font-size: 20px; font-weight: 800; color: var(--text-main);">Récupération de Compte</h2>
             <p style="font-size: 13px; color: var(--text-muted);">Mot de passe oublié ? Recevez un lien de réinitialisation sécurisé</p>
         </div>

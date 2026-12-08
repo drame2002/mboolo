@@ -199,7 +199,7 @@ require_once __DIR__ . '/../../templates/header.php';
                     <h3 class="card-title">🏫 Établissement</h3>
                 </div>
                 <div class="card-body" style="text-align: center;">
-                    <img src="<?= baseUrl($school['logo_path'] ?? 'assets/img/logos/scolink_logo.png') ?>" alt="Logo" style="width: 75px; height: 75px; object-fit: contain; margin-bottom: 10px;">
+                    <img src="<?= baseUrl($school['logo_path'] ?? 'assets/img/logos/scoolink_logo.png') ?>" alt="Logo" style="width: 75px; height: 75px; object-fit: contain; margin-bottom: 10px;">
                     <h4 style="font-size: 15px; font-weight: 800;"><?= e($school['name']) ?></h4>
                     <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;"><?= e($school['slogan']) ?></p>
                     <div style="margin-top: 12px; font-size: 12px; text-align: left; background: var(--bg-table-hover); padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border);">

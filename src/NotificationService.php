@@ -164,7 +164,7 @@ class NotificationService {
         $sentCount = 0;
         foreach ($parents as $parent) {
             $message = "Bonjour {$parent['first_name']},\n";
-            $message .= "Le bulletin officiel du {$semester} de votre enfant {$student['first_name']} ({$student['class_name']}) est disponible sur SCOLINK.\n";
+            $message .= "Le bulletin officiel du {$semester} de votre enfant {$student['first_name']} ({$student['class_name']}) est disponible sur SCOOLINK.\n";
             $message .= "Moyenne générale : {$avgFormatted}/20 (Rang : {$rank}).\n";
             $message .= "Vous pouvez le consulter et le télécharger au format officiel PDF depuis votre espace parent.";
 
@@ -219,7 +219,7 @@ class NotificationService {
             $message = "Bonjour {$parent['first_name']},\n";
             $message .= "L'établissement {$student['school_name']} confirme le règlement de " . formatMoney($amount) . " pour la scolarité de {$student['first_name']} {$student['last_name']} ({$student['class_name']}).\n";
             $message .= "Mode : " . ucfirst($method) . " | Reçu officiel n° {$receiptNumber}.\n";
-            $message .= "La quittance certifiée est téléchargeable sur votre espace SCOLINK.";
+            $message .= "La quittance certifiée est téléchargeable sur votre espace SCOOLINK.";
 
             self::saveNotification($schoolId, (int)$parent['id'], $studentId, 'in_app', $parent['email'] ?? $parent['phone'], 'paiement', $title, $message);
             if (!empty($parent['phone'])) {

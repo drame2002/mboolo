@@ -56,7 +56,7 @@ if ($action) {
 
             $res = Auth::attempt($schoolId, $identifier, $password, $role);
             if ($res['success']) {
-                setFlash('success', "Bienvenue sur SCOLINK, {$res['user']['first_name']} !");
+                setFlash('success', "Bienvenue sur SCOOLINK, {$res['user']['first_name']} !");
                 header("Location: " . baseUrl('index.php?page=dashboard'));
             } else {
                 setFlash('danger', $res['message']);
@@ -153,7 +153,7 @@ if ($action) {
                 'message' => $message,
             ]);
 
-            setFlash('success', "Merci {$name} ! Votre demande d'assistance a bien été enregistrée. L'équipe SCOLINK vous répondra rapidement.");
+            setFlash('success', "Merci {$name} ! Votre demande d'assistance a bien été enregistrée. L'équipe SCOOLINK vous répondra rapidement.");
             header("Location: " . baseUrl('index.php?page=home#support-contact'));
             exit;
 
@@ -302,7 +302,7 @@ if ($action) {
         case 'download_backup':
             Auth::requireRole(['directeur']);
             $backupContent = BackupService::generateSqlBackup(Auth::schoolId());
-            $filename = 'backup_scolink_school_' . Auth::schoolId() . '_' . date('Ymd_His') . '.sql';
+            $filename = 'backup_scoolink_school_' . Auth::schoolId() . '_' . date('Ymd_His') . '.sql';
             
             header('Content-Type: application/sql');
             header('Content-Disposition: attachment; filename="' . $filename . '"');
