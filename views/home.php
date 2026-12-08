@@ -680,6 +680,69 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
             }
         }
 
+        /* Section Contact & Assistance en cas de problème */
+        .support-section {
+            padding: 30px 24px 80px 24px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .support-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .support-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .support-channel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .support-channel-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-light);
+        }
+
+        .support-channel-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .support-form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 860px) {
+            .support-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero-title {
@@ -1107,6 +1170,103 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
                     </div>
                 </div>
             <?php endforeach; ?>
+        </div>
+    </section>
+
+    <!-- Section Assistance & Contact en cas de problème -->
+    <section id="support-contact" class="support-section">
+        <div class="section-header" style="margin-bottom: 32px;">
+            <span class="section-tag">Support & Assistance</span>
+            <h3 class="section-title">Un Problème ou une Question ? Contactez-nous</h3>
+            <p class="section-subtitle">
+                Problème de connexion, demande de code d'habilitation Directeur, ou question technique : notre équipe vous accompagne 7j/7.
+            </p>
+        </div>
+
+        <?php foreach (getFlashes() as $flash): ?>
+            <div class="alert alert-<?= e($flash['type']) ?>" style="max-width: 1120px; margin: 0 auto 20px;">
+                <span><?= $flash['type'] === 'success' ? '✅' : '⚠️' ?></span>
+                <div><?= e($flash['message']) ?></div>
+            </div>
+        <?php endforeach; ?>
+
+        <div class="support-wrapper">
+            <div class="support-channels">
+                <a href="tel:+221338000000" class="support-channel-card">
+                    <div class="support-channel-icon" style="background: rgba(37, 99, 235, 0.12); color: #3b82f6;">📞</div>
+                    <div>
+                        <div style="font-size: 14.5px; font-weight: 800;">Assistance Téléphonique</div>
+                        <div style="font-size: 13px; color: var(--primary-light); font-weight: 700;">+221 33 800 00 00</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Disponible 7j/7 de 08h à 20h</div>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/221770000000?text=Bonjour%20SCOLINK%2C%20j%27ai%20besoin%20d%27aide." target="_blank" class="support-channel-card">
+                    <div class="support-channel-icon" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">💬</div>
+                    <div>
+                        <div style="font-size: 14.5px; font-weight: 800;">Support Direct WhatsApp</div>
+                        <div style="font-size: 13px; color: #10b981; font-weight: 700;">+221 77 000 00 00</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Réponse rapide pour écoles & parents</div>
+                    </div>
+                </a>
+
+                <a href="mailto:contact@scolink.sn?subject=Assistance%20SCOLINK" class="support-channel-card">
+                    <div class="support-channel-icon" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b;">✉️</div>
+                    <div>
+                        <div style="font-size: 14.5px; font-weight: 800;">Courriel Officiel</div>
+                        <div style="font-size: 13px; color: #f59e0b; font-weight: 700;">contact@scolink.sn</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Demande d'habilitation ou support technique</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="support-form-card">
+                <h4 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-bottom: 14px;">
+                    🛠️ Signaler un problème ou demander de l'aide
+                </h4>
+                <form action="<?= baseUrl('index.php?action=submit_support') ?>" method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= generateCsrfToken() ?>">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="sup_name">Nom complet *</label>
+                            <input type="text" name="name" id="sup_name" class="form-control" required minlength="2" placeholder="ex: Mamadou Dramé">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="sup_contact">Téléphone ou E-mail *</label>
+                            <input type="text" name="contact" id="sup_contact" class="form-control" required minlength="5" placeholder="ex: +221 77 ... ou email">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="sup_role">Votre profil</label>
+                            <select name="role" id="sup_role" class="form-control">
+                                <option value="directeur">Directeur d'établissement</option>
+                                <option value="professeur">Professeur</option>
+                                <option value="parent">Parent d'élève</option>
+                                <option value="eleve">Élève</option>
+                                <option value="secretaire">Secrétaire</option>
+                                <option value="surveillant">Surveillant</option>
+                                <option value="visiteur">Visiteur / Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="sup_subject">Objet du problème *</label>
+                            <input type="text" name="subject" id="sup_subject" class="form-control" required minlength="3" placeholder="ex: Code d'habilitation / Connexion">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="sup_message">Décrivez votre problème *</label>
+                        <textarea name="message" id="sup_message" class="form-control" rows="3" required minlength="10" placeholder="Expliquez brièvement votre difficulté (minimum 10 caractères)..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 14px;">
+                        📩 Envoyer ma demande d'assistance
+                    </button>
+                </form>
+            </div>
         </div>
     </section>
 

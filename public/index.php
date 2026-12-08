@@ -118,6 +118,27 @@ if ($action) {
             }
             exit;
 
+        case 'submit_support':
+            $name = trim($_POST['name'] ?? '');
+            $contact = trim($_POST['contact'] ?? '');
+            $role = trim($_POST['role'] ?? 'visiteur');
+            $subject = trim($_POST['subject'] ?? '');
+            $message = trim($_POST['message'] ?? '');
+
+            if (mb_strlen($name) < 2 || mb_strlen($contact) < 5 || mb_strlen($subject) < 3 || mb_strlen($message) < 10) {
+                setFlash('danger', "Veuillez remplir tous les champs (nom, téléphone/e-mail, objet et message d'au moins 10 caractères).");
+                header("Location: " . baseUrl('index.php?page=home#support-contact'));
+                exit;
+            }
+
+            $pdo = getDbConnection();
+            $stmtSup = $pdo->prepare("INSERT INTO `support_requests` (`name`, `contact`, `role`, `subject`, `message`) VALUES (?, ?, ?, ?, ?)");
+            $stmtSup->execute([$name, $contact, $role, $subject, $message]);
+
+            setFlash('success', "Merci {$name} ! Votre demande d'assistance a bien été enregistrée. L'équipe SCOLINK vous répondra rapidement.");
+            header("Location: " . baseUrl('index.php?page=home#support-contact'));
+            exit;
+
         case 'create_announcement':
             Auth::requireRole(['directeur']);
             $res = CommunicationService::createAnnouncement(Auth::schoolId(), Auth::id(), $_POST);
