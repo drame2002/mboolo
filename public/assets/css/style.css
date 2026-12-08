@@ -148,8 +148,14 @@
 }
 
 [data-theme="dark"] .role-feature-card {
-    background: transparent !important;
-    border: none !important;
+    background: #0a0a0c !important;
+    border: 1px solid #1e2430 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7) !important;
+}
+
+[data-theme="dark"] .role-feature-card:hover {
+    border-color: var(--card-accent, #3b82f6) !important;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22) !important;
 }
 
 [data-theme="dark"] .form-control {

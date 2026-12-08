@@ -356,14 +356,39 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
         }
 
         .role-feature-card {
-            background: transparent;
-            border: none;
-            padding: 18px 14px;
-            transition: transform 0.25s ease;
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid rgba(37, 99, 235, 0.14);
+            border-radius: 18px;
+            padding: 26px 24px;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
         }
 
+        .role-feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--card-accent, #2563eb), transparent 85%);
+            opacity: 0.9;
+            transition: opacity 0.28s ease;
+        }
+
+        .role-feature-card:nth-child(1) { --card-accent: #2563eb; }
+        .role-feature-card:nth-child(2) { --card-accent: #7c3aed; }
+        .role-feature-card:nth-child(3) { --card-accent: #0ea5e9; }
+        .role-feature-card:nth-child(4) { --card-accent: #10b981; }
+        .role-feature-card:nth-child(5) { --card-accent: #f59e0b; }
+        .role-feature-card:nth-child(6) { --card-accent: #f43f5e; }
+
         .role-feature-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-5px);
+            border-color: var(--card-accent, #2563eb);
+            box-shadow: 0 14px 30px -8px rgba(37, 99, 235, 0.18);
         }
 
         .role-feature-icon {
@@ -373,6 +398,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
             height: 52px;
             border-radius: 14px;
             background: rgba(37, 99, 235, 0.09);
+            border: 1px solid rgba(37, 99, 235, 0.12);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -381,6 +407,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
 
         [data-theme="dark"] .role-feature-icon {
             background: rgba(96, 165, 250, 0.12);
+            border-color: rgba(96, 165, 250, 0.2);
         }
 
         .role-feature-card:hover .role-feature-icon {
