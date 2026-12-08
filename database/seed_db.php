@@ -19,9 +19,9 @@ $schools = [
         'slogan' => 'L\'excellence académique, l\'éthique et l\'avenir au cœur de notre pédagogie',
         'address' => 'Route des Almadies, BP 12450 Dakar, Sénégal',
         'phone' => '+221 33 820 40 50',
-        'email' => 'contact@mboolo-excellence.sn',
-        'website' => 'https://mboolo-excellence.sn',
-        'logo_path' => 'assets/img/logos/mboolo_logo.png',
+        'email' => 'contact@scolink.sn',
+        'website' => 'https://scolink.sn',
+        'logo_path' => 'assets/img/logos/scolink_logo.png',
         'currency' => 'FCFA'
     ],
     [
