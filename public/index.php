@@ -92,11 +92,20 @@ if ($action) {
             $identifier = trim($_POST['identifier'] ?? '');
             $res = Auth::requestPasswordReset($schoolId, $identifier);
             if ($res['success']) {
-                $_SESSION['mboolo_reset_preview'] = [
-                    'token'       => $res['reset_token'],
-                    'first_name'  => $res['first_name'],
-                    'school_name' => $res['school_name'],
-                ];
+                require_once __DIR__ . '/../src/MailerService.php';
+                $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+                $host = $_SERVER['HTTP_HOST'] ?? '127.0.0.1:8000';
+                $resetUrl = $scheme . '://' . $host . baseUrl('index.php?page=reset_password&token=' . urlencode($res['reset_token']));
+                $mailRes = MailerService::sendPasswordResetEmail($res['email'], $res['first_name'], $res['school_name'], $resetUrl);
+
+                if (empty($mailRes['success'])) {
+                    // En mode local (sans SMTP configuré), afficher l'aperçu du lien
+                    $_SESSION['mboolo_reset_preview'] = [
+                        'token'       => $res['reset_token'],
+                        'first_name'  => $res['first_name'],
+                        'school_name' => $res['school_name'],
+                    ];
+                }
                 setFlash('success', $res['message']);
             } else {
                 setFlash('danger', $res['message']);
@@ -134,6 +143,15 @@ if ($action) {
             $pdo = getDbConnection();
             $stmtSup = $pdo->prepare("INSERT INTO `support_requests` (`name`, `contact`, `role`, `subject`, `message`) VALUES (?, ?, ?, ?, ?)");
             $stmtSup->execute([$name, $contact, $role, $subject, $message]);
+
+            require_once __DIR__ . '/../src/MailerService.php';
+            MailerService::sendSupportNotification([
+                'name'    => $name,
+                'contact' => $contact,
+                'role'    => $role,
+                'subject' => $subject,
+                'message' => $message,
+            ]);
 
             setFlash('success', "Merci {$name} ! Votre demande d'assistance a bien été enregistrée. L'équipe SCOLINK vous répondra rapidement.");
             header("Location: " . baseUrl('index.php?page=home#support-contact'));
