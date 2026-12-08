@@ -162,7 +162,125 @@ document.addEventListener('DOMContentLoaded', function () {
             window.print();
         });
     }
+
+    // 6. Sélecteur d'établissement avec recherche instantanée (évite le scroll)
+    initSearchableSchoolSelect();
 });
+
+function initSearchableSchoolSelect() {
+    const select = document.getElementById('school_id');
+    if (!select || select.dataset.searchableInit === '1') return;
+    select.dataset.searchableInit = '1';
+
+    const normalize = (str) => (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const options = Array.from(select.options).map(opt => ({
+        value: opt.value,
+        label: opt.textContent.trim(),
+        searchKey: normalize(opt.textContent)
+    }));
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'school-picker';
+
+    const inputWrap = document.createElement('div');
+    inputWrap.className = 'school-picker-input-wrap';
+
+    const searchIcon = document.createElement('span');
+    searchIcon.className = 'school-picker-icon';
+    searchIcon.textContent = '🔍';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'form-control school-picker-input';
+    input.placeholder = 'Rechercher ou choisir un établissement...';
+    input.autocomplete = 'off';
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'school-picker-clear';
+    clearBtn.title = 'Effacer pour rechercher';
+    clearBtn.textContent = '✕';
+
+    const dropdown = document.createElement('div');
+    dropdown.className = 'school-picker-dropdown';
+
+    inputWrap.appendChild(searchIcon);
+    inputWrap.appendChild(input);
+    inputWrap.appendChild(clearBtn);
+    wrapper.appendChild(inputWrap);
+    wrapper.appendChild(dropdown);
+
+    select.style.display = 'none';
+    select.parentNode.insertBefore(wrapper, select.nextSibling);
+
+    const syncInputFromSelect = () => {
+        const current = options.find(o => o.value === select.value);
+        input.value = current ? current.label : '';
+        clearBtn.style.display = input.value ? 'inline-flex' : 'none';
+    };
+
+    const renderList = (query) => {
+        const q = normalize(query.trim());
+        const matches = q === '' ? options : options.filter(o => o.searchKey.includes(q));
+        dropdown.innerHTML = '';
+
+        if (matches.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'school-picker-empty';
+            empty.textContent = 'Aucun établissement trouvé.';
+            dropdown.appendChild(empty);
+            return;
+        }
+
+        matches.forEach(item => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'school-picker-option' + (item.value === select.value ? ' is-selected' : '');
+            btn.textContent = item.label;
+            btn.addEventListener('mousedown', function (e) {
+                e.preventDefault();
+                select.value = item.value;
+                syncInputFromSelect();
+                dropdown.classList.remove('open');
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            dropdown.appendChild(btn);
+        });
+    };
+
+    input.addEventListener('focus', function () {
+        input.select();
+        renderList('');
+        dropdown.classList.add('open');
+    });
+
+    input.addEventListener('input', function () {
+        clearBtn.style.display = input.value ? 'inline-flex' : 'none';
+        renderList(input.value);
+        dropdown.classList.add('open');
+    });
+
+    clearBtn.addEventListener('click', function () {
+        input.value = '';
+        clearBtn.style.display = 'none';
+        renderList('');
+        dropdown.classList.add('open');
+        input.focus();
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!wrapper.contains(e.target)) {
+            dropdown.classList.remove('open');
+            syncInputFromSelect();
+        }
+    });
+
+    syncInputFromSelect();
+}
 
 function openModal(id) {
     const el = document.getElementById(id);
