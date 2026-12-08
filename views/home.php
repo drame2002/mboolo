@@ -519,6 +519,167 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
             color: var(--text-main);
         }
 
+        /* Section Aperçu détaillé de chaque plateforme utilisateur */
+        .platform-showcase-section {
+            padding: 60px 24px 80px 24px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .showcase-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .showcase-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .showcase-tab-btn:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .showcase-tab-btn.active {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+        }
+
+        .showcase-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .showcase-panel {
+            display: none;
+        }
+
+        .showcase-panel.active {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .showcase-role-heading {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .showcase-role-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .showcase-modules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .showcase-module-item {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .showcase-module-icon {
+            font-size: 20px;
+            line-height: 1;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .showcase-module-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+
+        .showcase-module-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .showcase-sidebar-preview {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .showcase-preview-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--primary-light);
+            margin-bottom: 14px;
+        }
+
+        .showcase-menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .showcase-menu-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 860px) {
+            .showcase-panel.active {
+                grid-template-columns: 1fr;
+            }
+            .showcase-modules-grid {
+                grid-template-columns: 1fr;
+            }
+            .showcase-card {
+                padding: 22px 18px;
+            }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero-title {
@@ -804,6 +965,151 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
         </div>
     </section>
 
+    <!-- Section Détaillée : Ce que chaque utilisateur a dans sa plateforme -->
+    <section class="platform-showcase-section">
+        <div class="section-header" style="margin-bottom: 32px;">
+            <span class="section-tag">Visite Guidée de la Plateforme</span>
+            <h3 class="section-title">Ce que Chaque Utilisateur Retrouve dans son Espace</h3>
+            <p class="section-subtitle">
+                Sélectionnez un profil ci-dessous pour découvrir les outils, menus et tableaux de bord disponibles une fois connecté sur SCOLINK.
+            </p>
+        </div>
+
+        <div class="showcase-tabs" role="tablist">
+            <button type="button" class="showcase-tab-btn active" onclick="switchShowcaseRole('directeur', this)">🎓 Directeur</button>
+            <button type="button" class="showcase-tab-btn" onclick="switchShowcaseRole('professeur', this)">👨‍🏫 Professeur</button>
+            <button type="button" class="showcase-tab-btn" onclick="switchShowcaseRole('eleve', this)">🎒 Élève</button>
+            <button type="button" class="showcase-tab-btn" onclick="switchShowcaseRole('parent', this)">👨‍👩‍👧‍👦 Parent</button>
+            <button type="button" class="showcase-tab-btn" onclick="switchShowcaseRole('secretaire', this)">💼 Secrétaire</button>
+            <button type="button" class="showcase-tab-btn" onclick="switchShowcaseRole('surveillant', this)">⏱️ Surveillant</button>
+        </div>
+
+        <div class="showcase-card">
+            <?php
+            $roleShowcases = [
+                'directeur' => [
+                    'icon' => '🎓',
+                    'title' => 'Dans la plateforme du Directeur',
+                    'desc' => "Un poste de pilotage complet pour superviser l'ensemble de l'établissement (Élémentaire, Collège, Lycée) en toute indépendance.",
+                    'modules' => [
+                        ['📊', 'Tableau de Bord Global', 'Effectifs élèves & professeurs, classes ouvertes et réunions convoquées.'],
+                        ['📢', 'Communiqués Officiels', 'Diffusion de notes de service ciblées (tous, profs, parents, élèves) avec niveau d’urgence.'],
+                        ['👥', 'Convocations & Réunions', 'Invitation des enseignants et suivi en direct des réponses (Présent / Excusé).'],
+                        ['📜', 'Validation des Bulletins', 'Supervision des bulletins semestriels avec appréciation du Conseil et impression PDF.'],
+                        ['⚙️', 'Identité & Paramètres', 'Personnalisation du logo, slogan, coordonnées, désactivation ou fermeture de l’école.'],
+                        ['🔍', 'Audit & Sauvegarde SQL', 'Journal complet des actions sensibles et exportation complète de la base de l’école.'],
+                    ],
+                    'menu' => ['📊 Tableau de Bord', '📢 Communiqués Officiels', '👥 Convocations Professeurs', '🏫 Classes & Programmes', '📜 Bulletins Scolaires', '⚙️ Paramètres de l’École', '🔍 Journal d’Audit', '💾 Sauvegarde SQL'],
+                ],
+                'professeur' => [
+                    'icon' => '👨‍🏫',
+                    'title' => 'Dans la plateforme du Professeur',
+                    'desc' => "Un espace pédagogique dédié à l'enseignement, l'évaluation des élèves et le suivi de sa rémunération.",
+                    'modules' => [
+                        ['📅', 'Emploi du Temps & Durées', 'Planning hebdomadaire détaillé avec durée de chaque séance en minutes.'],
+                        ['🎓', 'Mes Classes & Matières', 'Liste des classes assignées, coefficients et effectifs par matière.'],
+                        ['✍️', 'Saisie des Notes', 'Création de devoirs/compositions et saisie rapide des notes et appréciations.'],
+                        ['📖', 'Résumés de Leçons', 'Publication des supports de cours et devoirs à faire à la maison pour les élèves.'],
+                        ['📨', 'Convocations Direction', 'Réception des convocations et confirmation de présence aux réunions.'],
+                        ['💰', 'Mes Fiches de Paie', 'Consultation sécurisée des bulletins de salaire mensuels autorisés.'],
+                    ],
+                    'menu' => ['📊 Tableau de Bord', '📅 Emploi du temps & Durée', '🎓 Mes Classes & Matières', '✍️ Saisie des Notes', '📖 Résumés des Leçons', '📨 Convocations du Directeur', '💰 Mes Fiches de Paie'],
+                ],
+                'eleve' => [
+                    'icon' => '🎒',
+                    'title' => "Dans la plateforme de l'Élève",
+                    'desc' => "Un espace personnel clair pour suivre ses cours, ses résultats scolaires et sa situation financière.",
+                    'modules' => [
+                        ['📈', 'Notes & Moyennes en Direct', 'Détail des notes par devoir, calcul automatique de la moyenne pondérée et coefficients.'],
+                        ['📜', 'Bulletin Semestriel Officiel', 'Consultation et impression du bulletin avec rang, appréciations et logo de l’école.'],
+                        ['📅', 'Emploi du Temps', 'Consultation des horaires de cours, salles et professeurs de sa classe.'],
+                        ['📖', 'Leçons & Devoirs', 'Accès aux résumés de cours et exercices publiés par ses professeurs.'],
+                        ['💳', 'Paiement Scolarité en Ligne', 'Règlement des mensualités par Wave, Orange Money ou Carte Bancaire.'],
+                        ['🧾', 'Historique & Reçus', 'Suivi des paiements effectués, reste à payer et reçus certifiés.'],
+                    ],
+                    'menu' => ['📊 Tableau de Bord', '📅 Emploi du temps', '📈 Mes Notes & Moyennes', '📜 Mon Bulletin Officiel', '📖 Résumés de Leçons', '💳 Payer ma Scolarité', '🧾 Historique des Paiements'],
+                ],
+                'parent' => [
+                    'icon' => '👨‍👩‍👧‍👦',
+                    'title' => 'Dans la plateforme du Parent',
+                    'desc' => "Un suivi de proximité en temps réel pour accompagner la scolarité de chaque enfant depuis un seul compte.",
+                    'modules' => [
+                        ['🔔', 'Centre d’Alertes Multi-Canal', 'Notifications automatiques (SMS, WhatsApp, Email, In-App) pour absences, bulletins et reçus.'],
+                        ['🔗', 'Rattachement par Matricule', 'Association sécurisée d’un ou plusieurs enfants inscrits dans l’établissement.'],
+                        ['📈', 'Suivi des Notes & Résultats', 'Consultation des notes obtenues et des moyennes par matière pour chaque enfant.'],
+                        ['📜', 'Bulletins Scolaires', 'Accès immédiat et téléchargement des bulletins semestriels officiels.'],
+                        ['💳', 'Paiement des Mensualités', 'Règlement en ligne des frais de scolarité (Wave, OM, CB) avec quittance instantanée.'],
+                        ['📢', 'Communiqués de l’École', 'Lecture des informations officielles et urgentes envoyées par le Directeur.'],
+                    ],
+                    'menu' => ['📊 Tableau de Bord', '🔔 Notifications & Alertes', '👨‍👩‍👧‍👦 Mes Enfants Rattachés', '🔗 Associer un Enfant', '📈 Notes & Résultats', '📜 Bulletins Scolaires', '💳 Payer la Mensualité', '📢 Communiqués du Directeur'],
+                ],
+                'secretaire' => [
+                    'icon' => '💼',
+                    'title' => 'Dans la plateforme du Secrétaire',
+                    'desc' => "Un outil de gestion administrative et financière rigoureux pour les encaissements et la paie.",
+                    'modules' => [
+                        ['💳', 'Mensualités des Élèves', 'Vue d’ensemble des échéances scolaires et du statut de paiement par élève.'],
+                        ['💵', 'Encaissement au Guichet', 'Enregistrement des paiements en espèces/chèque avec numéro de reçu et alerte parent.'],
+                        ['⏳', 'Sommes Restant Dues', 'Suivi des impayés et relances par classe pour sécuriser le recouvrement.'],
+                        ['💼', 'Salaires des Professeurs', 'Préparation, validation et suivi des fiches de paie du corps enseignant.'],
+                        ['📑', 'Journal des Opérations', 'Historique comptable complet des entrées et sorties financières de l’établissement.'],
+                        ['📢', 'Communiqués Direction', 'Consultation des notes internes publiées par la Direction.'],
+                    ],
+                    'menu' => ['📊 Tableau de Bord', '💳 Mensualités des Élèves', '💵 Encaisser au Guichet', '⏳ Sommes Restant Dues', '💼 Salaires des Professeurs', '📑 Journal des Opérations', '📢 Communiqués'],
+                ],
+                'surveillant' => [
+                    'icon' => '⏱️',
+                    'title' => 'Dans la plateforme du Surveillant',
+                    'desc' => "Un espace dédié à la vie scolaire, la ponctualité, la discipline et l'organisation des emplois du temps.",
+                    'modules' => [
+                        ['📅', 'Gestion Emplois du Temps', 'Création des créneaux de cours avec détection automatique des conflits de salle/prof.'],
+                        ['⏱️', 'Absences & Retards', 'Pointage rapide avec alerte automatique immédiate aux parents (SMS / WhatsApp).'],
+                        ['📝', 'Justifications d’Assiduité', 'Régularisation des absences/retards avec archivage du motif et justificatif.'],
+                        ['⚖️', 'Registre de Discipline', 'Enregistrement et suivi des avertissements, blâmes ou sanctions jusqu’à clôture.'],
+                        ['🏫', 'Classes & Effectifs', 'Consultation des effectifs par cycle (Élémentaire, Collège, Lycée) et par série.'],
+                        ['📢', 'Communiqués Officiels', 'Réception des directives et annonces publiées par le Directeur.'],
+                    ],
+                    'menu' => ['📊 Tableau de Bord', '📅 Gestion Emplois du Temps', '⏱️ Absences & Retards', '⚖️ Registre de Discipline', '🏫 Classes & Effectifs', '📢 Communiqués Officiels'],
+                ],
+            ];
+
+            foreach ($roleShowcases as $roleKey => $info):
+                $isActive = ($roleKey === 'directeur') ? 'active' : '';
+            ?>
+                <div id="showcase-panel-<?= $roleKey ?>" class="showcase-panel <?= $isActive ?>">
+                    <div>
+                        <h4 class="showcase-role-heading">
+                            <span><?= $info['icon'] ?></span>
+                            <span><?= e($info['title']) ?></span>
+                        </h4>
+                        <p class="showcase-role-desc"><?= e($info['desc']) ?></p>
+
+                        <div class="showcase-modules-grid">
+                            <?php foreach ($info['modules'] as $mod): ?>
+                                <div class="showcase-module-item">
+                                    <div class="showcase-module-icon"><?= $mod[0] ?></div>
+                                    <div>
+                                        <div class="showcase-module-title"><?= e($mod[1]) ?></div>
+                                        <div class="showcase-module-sub"><?= e($mod[2]) ?></div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                    <div class="showcase-sidebar-preview">
+                        <div class="showcase-preview-title">🧭 Menu de navigation intégré</div>
+                        <div class="showcase-menu-list">
+                            <?php foreach ($info['menu'] as $menuItem): ?>
+                                <div class="showcase-menu-pill"><?= e($menuItem) ?></div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
+
     <!-- Pied de Page Sombre et Large Élégant -->
     <footer class="site-footer">
         <div class="footer-content-grid">
@@ -871,5 +1177,18 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
     </footer>
 
     <script src="<?= baseUrl('assets/js/main.js') ?>"></script>
+    <script>
+        function switchShowcaseRole(roleKey, btn) {
+            document.querySelectorAll('.showcase-tab-btn').forEach(function(b) {
+                b.classList.remove('active');
+            });
+            document.querySelectorAll('.showcase-panel').forEach(function(p) {
+                p.classList.remove('active');
+            });
+            if (btn) btn.classList.add('active');
+            var panel = document.getElementById('showcase-panel-' + roleKey);
+            if (panel) panel.classList.add('active');
+        }
+    </script>
 </body>
 </html>
