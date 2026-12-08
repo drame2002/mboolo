@@ -1192,20 +1192,20 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
 
         <div class="support-wrapper">
             <div class="support-channels">
-                <a href="tel:+221338000000" class="support-channel-card">
+                <a href="tel:+221782917692" class="support-channel-card">
                     <div class="support-channel-icon" style="background: rgba(37, 99, 235, 0.12); color: #3b82f6;">📞</div>
                     <div>
                         <div style="font-size: 14.5px; font-weight: 800;">Assistance Téléphonique</div>
-                        <div style="font-size: 13px; color: var(--primary-light); font-weight: 700;">+221 33 800 00 00</div>
+                        <div style="font-size: 13px; color: var(--primary-light); font-weight: 700;">+221 78 291 76 92</div>
                         <div style="font-size: 12px; color: var(--text-muted);">Disponible 7j/7 de 08h à 20h</div>
                     </div>
                 </a>
 
-                <a href="https://wa.me/221770000000?text=Bonjour%20SCOLINK%2C%20j%27ai%20besoin%20d%27aide." target="_blank" class="support-channel-card">
+                <a href="https://wa.me/221782917692?text=Bonjour%20SCOLINK%2C%20j%27ai%20besoin%20d%27aide." target="_blank" class="support-channel-card">
                     <div class="support-channel-icon" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">💬</div>
                     <div>
                         <div style="font-size: 14.5px; font-weight: 800;">Support Direct WhatsApp</div>
-                        <div style="font-size: 13px; color: #10b981; font-weight: 700;">+221 77 000 00 00</div>
+                        <div style="font-size: 13px; color: #10b981; font-weight: 700;">+221 78 291 76 92</div>
                         <div style="font-size: 12px; color: var(--text-muted);">Réponse rapide pour écoles & parents</div>
                     </div>
                 </a>
@@ -1296,7 +1296,7 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
                     </div>
                     <div>
                         <span>📞</span>
-                        <span>Support Dédié : +221 33 800 00 00 (7j/7)</span>
+                        <span>Support Dédié : +221 78 291 76 92 (7j/7)</span>
                     </div>
                     <div>
                         <span>✉️</span>
