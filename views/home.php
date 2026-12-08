@@ -123,13 +123,38 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
 
         .edu-doodle {
             position: absolute;
-            color: rgba(147, 197, 253, 0.14);
+            color: rgba(147, 197, 253, 0.19);
             animation: floatEdu 8s ease-in-out infinite;
             user-select: none;
         }
 
         [data-theme="dark"] .edu-doodle {
-            color: rgba(96, 165, 250, 0.13);
+            color: rgba(96, 165, 250, 0.16);
+        }
+
+        .features-doodles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .features-doodle {
+            position: absolute;
+            color: rgba(37, 99, 235, 0.08);
+            animation: floatEdu 10s ease-in-out infinite;
+            user-select: none;
+        }
+
+        [data-theme="dark"] .features-doodle {
+            color: rgba(96, 165, 250, 0.08);
+        }
+
+        .features-doodle svg {
+            display: block;
+            width: 100%;
+            height: 100%;
         }
 
         .edu-doodle svg {
@@ -339,11 +364,15 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
             padding: 70px 24px;
             max-width: 1200px;
             margin: 0 auto;
+            position: relative;
+            overflow: hidden;
         }
 
         .section-header {
             text-align: center;
             margin-bottom: 48px;
+            position: relative;
+            z-index: 2;
         }
 
         .section-tag {
@@ -378,6 +407,8 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
             gap: 24px;
             max-width: 1080px;
             margin: 0 auto;
+            position: relative;
+            z-index: 2;
         }
 
         @media (max-width: 960px) {
@@ -554,22 +585,38 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
             $svgGlobe = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
             $svgCalc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="14" y2="14"/><line x1="12" x2="12" y1="14" y2="14"/><line x1="16" x2="16" y1="14" y2="14"/><line x1="8" x2="8" y1="18" y2="18"/><line x1="12" x2="12" y1="18" y2="18"/><line x1="16" x2="16" y1="18" y2="18"/></svg>';
             $svgBag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M8 21v-5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5"/><path d="M8 10h8"/></svg>';
+            $svgAward = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>';
+            $svgBulb = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>';
 
             $doodles = [
-                [$svgBook,     'top: 7%; left: 5%; width: 48px; height: 48px; --rot: -14deg; animation-delay: 0s;'],
-                [$svgPencil,   'top: 14%; left: 18%; width: 34px; height: 34px; --rot: 22deg; animation-delay: 1.2s;'],
-                [$svgCap,      'top: 9%; right: 17%; width: 52px; height: 52px; --rot: 12deg; animation-delay: 0.6s;'],
-                [$svgNotebook, 'top: 12%; right: 5%; width: 44px; height: 44px; --rot: -10deg; animation-delay: 2.1s;'],
-                [$svgRuler,    'top: 34%; left: 4%; width: 42px; height: 42px; --rot: 28deg; animation-delay: 1.5s;'],
+                [$svgBook,     'top: 6%; left: 4%; width: 50px; height: 50px; --rot: -14deg; animation-delay: 0s;'],
+                [$svgPencil,   'top: 13%; left: 17%; width: 34px; height: 34px; --rot: 22deg; animation-delay: 1.2s;'],
+                [$svgBulb,     'top: 5%; left: 28%; width: 32px; height: 32px; --rot: -10deg; animation-delay: 2.0s;'],
+                [$svgCap,      'top: 8%; right: 17%; width: 52px; height: 52px; --rot: 12deg; animation-delay: 0.6s;'],
+                [$svgNotebook, 'top: 11%; right: 4%; width: 46px; height: 46px; --rot: -10deg; animation-delay: 2.1s;'],
+                [$svgAward,    'top: 5%; right: 29%; width: 34px; height: 34px; --rot: 15deg; animation-delay: 1.4s;'],
+                [$svgRuler,    'top: 23%; left: 9%; width: 36px; height: 36px; --rot: 32deg; animation-delay: 0.8s;'],
+                [$svgCalc,     'top: 25%; right: 9%; width: 36px; height: 36px; --rot: -18deg; animation-delay: 2.3s;'],
+                [$svgRuler,    'top: 34%; left: 3%; width: 44px; height: 44px; --rot: 28deg; animation-delay: 1.5s;'],
                 [$svgGlobe,    'top: 38%; left: 13%; width: 38px; height: 38px; --rot: -8deg; animation-delay: 2.8s;'],
+                [$svgNotebook, 'top: 48%; left: 4%; width: 34px; height: 34px; --rot: -22deg; animation-delay: 1.0s;'],
+                [$svgPencil,   'top: 51%; left: 14%; width: 30px; height: 30px; --rot: 16deg; animation-delay: 3.0s;'],
                 [$svgCalc,     'top: 36%; right: 12%; width: 40px; height: 40px; --rot: 16deg; animation-delay: 0.9s;'],
                 [$svgBag,      'top: 40%; right: 4%; width: 46px; height: 46px; --rot: -15deg; animation-delay: 1.9s;'],
-                [$svgNotebook, 'top: 62%; left: 6%; width: 46px; height: 46px; --rot: 11deg; animation-delay: 2.4s;'],
-                [$svgBook,     'top: 66%; right: 6%; width: 50px; height: 50px; --rot: -18deg; animation-delay: 0.4s;'],
-                [$svgPencil,   'top: 82%; left: 11%; width: 36px; height: 36px; --rot: -24deg; animation-delay: 1.7s;'],
-                [$svgCap,      'top: 84%; right: 13%; width: 44px; height: 44px; --rot: 14deg; animation-delay: 2.6s;'],
-                [$svgRuler,    'top: 24%; left: 32%; width: 30px; height: 30px; --rot: -20deg; animation-delay: 3.1s; opacity: 0.65;'],
-                [$svgBook,     'top: 22%; right: 31%; width: 34px; height: 34px; --rot: 15deg; animation-delay: 1.1s; opacity: 0.65;'],
+                [$svgBook,     'top: 52%; right: 14%; width: 34px; height: 34px; --rot: 24deg; animation-delay: 2.5s;'],
+                [$svgBulb,     'top: 54%; right: 4%; width: 36px; height: 36px; --rot: -12deg; animation-delay: 0.5s;'],
+                [$svgNotebook, 'top: 63%; left: 5%; width: 46px; height: 46px; --rot: 11deg; animation-delay: 2.4s;'],
+                [$svgAward,    'top: 68%; left: 14%; width: 34px; height: 34px; --rot: -14deg; animation-delay: 1.3s;'],
+                [$svgBook,     'top: 66%; right: 5%; width: 50px; height: 50px; --rot: -18deg; animation-delay: 0.4s;'],
+                [$svgRuler,    'top: 71%; right: 14%; width: 34px; height: 34px; --rot: 20deg; animation-delay: 2.2s;'],
+                [$svgPencil,   'top: 82%; left: 9%; width: 38px; height: 38px; --rot: -24deg; animation-delay: 1.7s;'],
+                [$svgBag,      'top: 88%; left: 3%; width: 38px; height: 38px; --rot: 14deg; animation-delay: 0.7s;'],
+                [$svgGlobe,    'top: 90%; left: 20%; width: 32px; height: 32px; --rot: -10deg; animation-delay: 2.9s;'],
+                [$svgCap,      'top: 83%; right: 11%; width: 46px; height: 46px; --rot: 14deg; animation-delay: 2.6s;'],
+                [$svgNotebook, 'top: 90%; right: 4%; width: 38px; height: 38px; --rot: -16deg; animation-delay: 1.1s;'],
+                [$svgCalc,     'top: 91%; right: 22%; width: 32px; height: 32px; --rot: 18deg; animation-delay: 3.3s;'],
+                [$svgRuler,    'top: 23%; left: 33%; width: 30px; height: 30px; --rot: -20deg; animation-delay: 3.1s; opacity: 0.7;'],
+                [$svgBook,     'top: 22%; right: 32%; width: 34px; height: 34px; --rot: 15deg; animation-delay: 1.1s; opacity: 0.7;'],
             ];
 
             foreach ($doodles as $d): ?>
@@ -647,6 +694,27 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
 
     <!-- Section Espaces Utilisateurs Dédiés -->
     <section class="features-section">
+        <div class="features-doodles" aria-hidden="true">
+            <?php
+            $featureDoodles = [
+                [$svgBook,     'top: 4%; left: 2%; width: 44px; height: 44px; --rot: -12deg; animation-delay: 0.2s;'],
+                [$svgPencil,   'top: 10%; right: 3%; width: 36px; height: 36px; --rot: 20deg; animation-delay: 1.4s;'],
+                [$svgNotebook, 'top: 28%; left: 1%; width: 40px; height: 40px; --rot: 14deg; animation-delay: 0.9s;'],
+                [$svgCap,      'top: 32%; right: 2%; width: 46px; height: 46px; --rot: -15deg; animation-delay: 2.1s;'],
+                [$svgGlobe,    'top: 58%; left: 3%; width: 38px; height: 38px; --rot: -8deg; animation-delay: 1.7s;'],
+                [$svgRuler,    'top: 62%; right: 3%; width: 40px; height: 40px; --rot: 25deg; animation-delay: 0.6s;'],
+                [$svgBag,      'bottom: 6%; left: 2%; width: 42px; height: 42px; --rot: 10deg; animation-delay: 2.5s;'],
+                [$svgAward,    'bottom: 5%; right: 2%; width: 42px; height: 42px; --rot: -14deg; animation-delay: 1.1s;'],
+                [$svgBulb,     'top: 16%; left: 14%; width: 32px; height: 32px; --rot: -18deg; animation-delay: 2.9s;'],
+                [$svgCalc,     'top: 15%; right: 14%; width: 32px; height: 32px; --rot: 16deg; animation-delay: 1.9s;'],
+            ];
+            foreach ($featureDoodles as $fd): ?>
+                <div class="features-doodle" style="<?= $fd[1] ?>">
+                    <?= $fd[0] ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
         <div class="section-header">
             <span class="section-tag">Une Plateforme Complète</span>
             <h3 class="section-title">Des Espaces Dédiés pour Chaque Rôle</h3>
