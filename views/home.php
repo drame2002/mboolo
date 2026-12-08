@@ -112,6 +112,43 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
             z-index: 10;
         }
 
+        /* Arrière-plan décoratif : fournitures scolaires éparpillées */
+        .hero-doodles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .edu-doodle {
+            position: absolute;
+            color: rgba(147, 197, 253, 0.14);
+            animation: floatEdu 8s ease-in-out infinite;
+            user-select: none;
+        }
+
+        [data-theme="dark"] .edu-doodle {
+            color: rgba(96, 165, 250, 0.13);
+        }
+
+        .edu-doodle svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes floatEdu {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            50% { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 5deg)); }
+        }
+
+        @media (max-width: 640px) {
+            .edu-doodle {
+                opacity: 0.55;
+            }
+        }
+
         .hero-badge {
             display: inline-flex;
             align-items: center;
@@ -506,6 +543,42 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
 
     <!-- Section Héro avec Bienvenue Chaleureux -->
     <section class="hero-section">
+        <!-- Petites illustrations scolaires éparpillées en arrière-plan (livres, cahiers, stylos, règle, diplôme...) -->
+        <div class="hero-doodles" aria-hidden="true">
+            <?php
+            $svgBook = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+            $svgNotebook = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="13" y2="14"/><line x1="2" y1="6" x2="5" y2="6"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="2" y1="18" x2="5" y2="18"/></svg>';
+            $svgPencil = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
+            $svgCap = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>';
+            $svgRuler = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>';
+            $svgGlobe = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
+            $svgCalc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="14" y2="14"/><line x1="12" x2="12" y1="14" y2="14"/><line x1="16" x2="16" y1="14" y2="14"/><line x1="8" x2="8" y1="18" y2="18"/><line x1="12" x2="12" y1="18" y2="18"/><line x1="16" x2="16" y1="18" y2="18"/></svg>';
+            $svgBag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M8 21v-5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5"/><path d="M8 10h8"/></svg>';
+
+            $doodles = [
+                [$svgBook,     'top: 7%; left: 5%; width: 48px; height: 48px; --rot: -14deg; animation-delay: 0s;'],
+                [$svgPencil,   'top: 14%; left: 18%; width: 34px; height: 34px; --rot: 22deg; animation-delay: 1.2s;'],
+                [$svgCap,      'top: 9%; right: 17%; width: 52px; height: 52px; --rot: 12deg; animation-delay: 0.6s;'],
+                [$svgNotebook, 'top: 12%; right: 5%; width: 44px; height: 44px; --rot: -10deg; animation-delay: 2.1s;'],
+                [$svgRuler,    'top: 34%; left: 4%; width: 42px; height: 42px; --rot: 28deg; animation-delay: 1.5s;'],
+                [$svgGlobe,    'top: 38%; left: 13%; width: 38px; height: 38px; --rot: -8deg; animation-delay: 2.8s;'],
+                [$svgCalc,     'top: 36%; right: 12%; width: 40px; height: 40px; --rot: 16deg; animation-delay: 0.9s;'],
+                [$svgBag,      'top: 40%; right: 4%; width: 46px; height: 46px; --rot: -15deg; animation-delay: 1.9s;'],
+                [$svgNotebook, 'top: 62%; left: 6%; width: 46px; height: 46px; --rot: 11deg; animation-delay: 2.4s;'],
+                [$svgBook,     'top: 66%; right: 6%; width: 50px; height: 50px; --rot: -18deg; animation-delay: 0.4s;'],
+                [$svgPencil,   'top: 82%; left: 11%; width: 36px; height: 36px; --rot: -24deg; animation-delay: 1.7s;'],
+                [$svgCap,      'top: 84%; right: 13%; width: 44px; height: 44px; --rot: 14deg; animation-delay: 2.6s;'],
+                [$svgRuler,    'top: 24%; left: 32%; width: 30px; height: 30px; --rot: -20deg; animation-delay: 3.1s; opacity: 0.65;'],
+                [$svgBook,     'top: 22%; right: 31%; width: 34px; height: 34px; --rot: 15deg; animation-delay: 1.1s; opacity: 0.65;'],
+            ];
+
+            foreach ($doodles as $d): ?>
+                <div class="edu-doodle" style="<?= $d[1] ?>">
+                    <?= $d[0] ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
         <div class="hero-container">
             <div class="hero-badge">
                 <span>✨</span> Écosystème Éducatif & Gestion Centralisée Multi-Écoles
