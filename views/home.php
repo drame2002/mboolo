@@ -356,23 +356,36 @@ $pageTitle = "Bienvenue sur SCOLINK — Plateforme Scolaire Intégrée";
         }
 
         .role-feature-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            transition: all 0.25s;
+            background: transparent;
+            border: none;
+            padding: 18px 14px;
+            transition: transform 0.25s ease;
         }
 
         .role-feature-card:hover {
-            border-color: var(--primary-light);
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
         }
 
         .role-feature-icon {
-            font-size: 32px;
-            margin-bottom: 14px;
-            display: inline-block;
+            font-size: 26px;
+            margin-bottom: 16px;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(37, 99, 235, 0.09);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        [data-theme="dark"] .role-feature-icon {
+            background: rgba(96, 165, 250, 0.12);
+        }
+
+        .role-feature-card:hover .role-feature-icon {
+            background: rgba(37, 99, 235, 0.16);
+            transform: scale(1.06);
         }
 
         .role-feature-card h4 {

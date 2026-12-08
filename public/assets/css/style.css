@@ -148,8 +148,8 @@
 }
 
 [data-theme="dark"] .role-feature-card {
-    background: #0a0a0a !important;
-    border-color: #222222 !important;
+    background: transparent !important;
+    border: none !important;
 }
 
 [data-theme="dark"] .form-control {
