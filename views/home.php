@@ -530,35 +530,76 @@ $pageTitle = "Bienvenue sur SCOOLINK — Plateforme Scolaire Intégrée";
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
             margin-bottom: 28px;
         }
 
         .showcase-tab-btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: 999px;
+            justify-content: center;
+            gap: 9px;
+            min-height: 46px;
+            padding: 12px 22px;
+            border-radius: 16px;
             border: 1px solid var(--border);
+            border-bottom: 3px solid #cbd5e1;
             background: var(--bg-card);
             color: var(--text-main);
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+            transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+        }
+
+        [data-theme="dark"] .showcase-tab-btn {
+            border-color: #27272a;
+            border-bottom: 3px solid #3f3f46;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
         }
 
         .showcase-tab-btn:hover {
             border-color: var(--primary-light);
-            transform: translateY(-1px);
+            border-bottom-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+        }
+
+        .showcase-tab-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
         }
 
         .showcase-tab-btn.active {
-            background: var(--primary-light);
-            border-color: var(--primary-light);
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            border-color: #2563eb;
+            border-bottom: 3px solid #1d4ed8;
             color: #ffffff;
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.34);
+        }
+
+        .showcase-tab-btn.active:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+        }
+
+        @media (max-width: 640px) {
+            .showcase-tabs {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .showcase-tab-btn {
+                width: 100%;
+                padding: 12px 10px;
+                font-size: 13.5px;
+            }
         }
 
         .showcase-card {
